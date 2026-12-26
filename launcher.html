@@ -6,6 +6,6 @@ h1{color:#c9a45c;font-size:46px;margin:0 0 6px;border-bottom:2px solid #c9a45c;p
 <button id="web" onclick="location.href=SITE">العب آخر نسخة أونلاين</button>
 <button onclick="window.close()">خروج</button>
 <script>
-const SITE='https://alexander19958.github.io/Medevirl-IQL-Beta-1/',VERSION='1.1.0';
+const SITE='https://alexander19958.github.io/Medevirl-IQL-Beta-1/',VERSION='1.3.0';
 fetch(SITE+'version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{st.textContent=v.version===VERSION?'نسختك محدثة ('+VERSION+')':'يوجد تحديث '+v.version+'، العب النسخة الأونلاين'}).catch(()=>{st.textContent='ماكو اتصال بموقع اللعبة، تكدر تلعب النسخة المثبتة'});
 </script></body></html>
