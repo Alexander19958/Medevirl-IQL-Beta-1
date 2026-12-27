@@ -14,7 +14,7 @@ mk('العودة إلى أرضي',()=>{world.hidden=true});el.replaceChildren(..
 function campFight(pow,done){world.hidden=true;fight(false,pow);if(battle)battle.done=done}
 $('wbtn').onclick=()=>{world.hidden=false;dest=null;townUI()};
 wc.onclick=e=>{const r=wc.getBoundingClientRect();dest=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];at=-1;townUI()};
-function worldStep(dt){const w=wc.width=wc.clientWidth,h=wc.height=wc.clientHeight;safe-=dt;
+function worldStep(dt){const w=wc.clientWidth,h=wc.clientHeight;if(wc.width!==w||wc.height!==h){wc.width=w;wc.height=h}safe-=dt;
 if(dest){const dx=dest[0]-W.x,dy=dest[1]-W.y,l=Math.hypot(dx,dy),v=dt*.14*(1+.15*bl('stable'));
 if(l<=v){W.x=dest[0];W.y=dest[1];dest=null;at=TOWNS.findIndex(t=>Math.hypot(t[1]-W.x,t[2]-W.y)<.03);townUI()}else{W.x+=dx/l*v;W.y+=dy/l*v}
 W.bands.forEach(b=>{const bx=W.x-b[0],by=W.y-b[1],d=Math.hypot(bx,by)||1,m=dt*(d<.22?.07:.02);b[0]+=(d<.22?bx/d:Math.sin(performance.now()/3000+b[2]))*m;b[1]+=(d<.22?by/d:Math.cos(performance.now()/4000+b[2]))*m;b[0]=Math.max(.05,Math.min(.95,b[0]));b[1]=Math.max(.05,Math.min(.95,b[1]))});

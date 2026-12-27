@@ -6,7 +6,7 @@ for(let i=0;i<ns;i++)unit(0,false,-7+i,8,45,0x2c3d55);for(let i=0;i<na;i++)unit(
 for(let i=0;i<ne;i++)unit(1,i%4===3,-9+(i%10)*2,19+Math.floor(i/10)*1.5,Math.max(15,28+S.level*3-(raid?S.wall*3:0)),0x4a1c18);
 units.filter(u=>u.side).forEach((u,i)=>{if(i%5===2){const m=steed.clone();m.visible=true;m.position.set(0,-.75,0);m.rotation.set(0,0,0);u.g.add(m);u.g.position.y=.75;u.fast=true}else if(i%5===0){u.hp=u.max=u.hp*1.8;u.g.scale.setScalar(1.15)}});
 fort.visible=pow>=150;if(pow>=150){const k=unit(1,false,0,22,pow*2,0x6b5426);k.boss=true;k.g.scale.setScalar(1.6);const g=new THREE.Group();g.position.set(0,0,25.6);scene.add(g);box(3.9,2.6,.3,0x4a3220,0,1.3,0,g);for(const y of[.6,1.9])box(3.95,.15,.36,0x2b2b2e,0,y,0,g);const bar=new THREE.Sprite(new THREE.SpriteMaterial({color:0xd9a441}));bar.position.y=3;bar.scale.set(.7,.15,1);g.add(bar);units.push({g,bar,side:1,hp:pow*3,max:pow*3,cd:0,fixed:true})}
-const hero=unit(0,false,0,7,200+S.wall*10,0x6b5426);hero.g.scale.setScalar(1.25);box(.5,.8,.08,0x5e2620,0,.6,-.2,hero.g);
+const hero=unit(0,false,0,7,200+S.wall*10,0x6b5426);hero.g.scale.setScalar(1.25);
 guards.forEach(g=>g.visible=false);follow=false;hero.hp=hero.max=200+S.wall*10+40*rk('vit')+20*S.gear.a;if(raid)for(let i=0;i<bl('tower')*2;i++)unit(0,true,6+i*.8,6,30,0x3c4a30).tower=true;if(!arena)(S.mates||[]).forEach((id,i)=>{const m=MATES[id],u=unit(0,m[2],-3+i*3,7.5,m[3],m[4]);u.mate=true;u.g.scale.setScalar(1.15)});
 battle={pow,units,arrows,hero,raid,ns,na,face:0,cds:{},buff:0};if(!mode)setMode();pad();document.body.classList.add('battle');
 say('WASD أو الأسهم للحركة، المسافة للضرب، F لأمر الجيش.')}
@@ -18,7 +18,7 @@ function step(dt){const B=battle,H=B.hero,h=H.g.position,alive=B.units.filter(u=
 B.face+=((keys.KeyA||keys.ArrowLeft?1:0)-(keys.KeyD||keys.ArrowRight?1:0))*dt*2.6;
 const mv=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?.6:0);h.x=Math.max(-18,Math.min(18,h.x+Math.sin(B.face)*mv*dt*5*(1+.15*bl('stable'))));h.z=Math.max(2,Math.min(24,h.z+Math.cos(B.face)*mv*dt*5*(1+.15*bl('stable'))));h.y=mv?Math.abs(Math.sin(performance.now()/80))*.15:0;
 H.g.rotation.y=B.face;H.cd-=dt;B.buff-=dt;for(const n in SKILLS){B.cds[n]-=dt;const[k]=SKILLS[n],e=document.querySelector(`[data-k=Digit${n}]`);if(e){e.hidden=!rk(k);e.textContent=SK[k][0]+(B.cds[n]>0?' '+Math.ceil(B.cds[n]):' ['+n+']')}}H.g.rotation.x=H.cd>.25?.45:0;
-alive.forEach(u=>{if(u===H||u.fixed)return;u.cd-=dt;const p=u.g.position;let best=null,d=1e9;alive.forEach(v=>{if(v.side!==u.side&&v.hp>0){const q=p.distanceTo(v.g.position);if(q<d){d=q;best=v}}});if(!best)return;
+alive.forEach(u=>{if(u===H||u.fixed||u.hp<=0)return;u.cd-=dt;const p=u.g.position;let best=null,d=1e9;alive.forEach(v=>{if(v.side!==u.side&&v.hp>0){const q=p.distanceTo(v.g.position);if(q<d){d=q;best=v}}});if(!best)return;
 const range=u.bow?9:1.3,back=follow===1&&!u.side&&p.distanceTo(h)>3,t=back?h:best.g.position,dx=t.x-p.x,dz=t.z-p.z,l=Math.hypot(dx,dz)||1;u.g.rotation.y=Math.atan2(dx,dz);
 if(follow===2&&!u.side&&d>range){u.g.rotation.x=0}else if(back||d>range){p.x+=dx/l*dt*(u.fast?4.2:2.4);p.z+=dz/l*dt*(u.fast?4.2:2.4);u.g.rotation.x=0}else if(u.cd<=0){u.cd=u.bow?1.8:1;hit(best,(u.bow?8:u.side?7+S.level*.5:11)*(u.side?1:(1+.2*(S.tier||0))*(1+.15*bl('smith'))*(B.buff>0?1.5:1)));u.g.rotation.x=.4;
 if(u.bow){const m=box(.05,.05,.7,0x33251a,p.x,1,p.z);m.rotation.y=u.g.rotation.y;B.arrows.push({m,to:best.g.position.clone().setY(.8),t:0,from:m.position.clone()})}}else if(u.cd<.7)u.g.rotation.x=0});

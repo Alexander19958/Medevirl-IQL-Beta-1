@@ -1,6 +1,6 @@
 // البطل: جسم بشري متحرك (Xbot من Mixamo) عليه درع
 let knight=null;
-{const buf=Uint8Array.from(atob(window.HERO_GLB),c=>c.charCodeAt(0)).buffer;
+if(window.HERO_GLB){const buf=Uint8Array.from(atob(window.HERO_GLB),c=>c.charCodeAt(0)).buffer;
 new THREE.GLTFLoader().parse(buf,'',g=>{const root=g.scene,std=(c,m,r)=>new THREE.MeshStandardMaterial({color:c,metalness:m,roughness:r,skinning:true});
 const PAINT=[['Head',0xa9765a],['Hand',0x2e2016],['ForeArm',0x3b2a1c],['Arm',0x6c7176],['Shoulder',0x6c7176],['Neck',0x6c7176],['Spine',0x5a211c],['Hips',0x24180f],['UpLeg',0x2c2925],['Leg',0x1d140d],['Foot',0x1d140d],['Toe',0x1d140d]];
 root.traverse(o=>{if(!o.isSkinnedMesh)return;const g=o.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,col=new Float32Array(si.count*3),c=new THREE.Color();
