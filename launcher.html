@@ -1,11 +1,11 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>لانشر مملكة الحقول والسيوف</title><style>
-body{margin:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:radial-gradient(circle at 50% 20%,#4a2a18,#0d0a08 70%);color:#efe6d0;font-family:Amiri,'Times New Roman',serif}
-h1{color:#c9a45c;font-size:46px;margin:0 0 6px;border-bottom:2px solid #c9a45c;padding:0 30px}button{font:inherit;font-size:20px;min-width:300px;padding:8px;color:#efe6d0;background:#2a211a;border:1px solid #c9a45c;cursor:pointer}button:hover{background:#5a2a20}p{margin:4px;color:#c9a45c}</style></head>
-<body><h1>مملكة الحقول والسيوف</h1><p id="st">جاري فحص التحديثات...</p>
-<button onclick="location.href='index.html'">العب (النسخة المثبتة)</button>
-<button id="web" onclick="location.href=SITE">العب آخر نسخة أونلاين</button>
-<button onclick="window.close()">خروج</button>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فارس المملكة | المزاريگ</title><link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="css/brand.css"><style>
+body{margin:0;min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;color:#fff}
+.art{background:#fff url(assets/banner.webp) center/82% no-repeat;border-inline-end:8px solid #E21B2D}
+.side{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;background:linear-gradient(#101116ee,#101116f7),url(assets/pattern.webp)}
+.side img{width:min(80%,300px);margin-bottom:12px}button{width:min(90%,320px);padding:12px;color:#fff;border:1px solid #3a3c46;font-size:16px;cursor:pointer}p{margin:0;color:#E2E3E5;font-size:13px;text-align:center}
+@media(max-width:700px){body{grid-template-columns:1fr}.art{height:40vh;border:0;border-bottom:8px solid #E21B2D}}</style></head>
+<body><div class="side"><img src="assets/studio-dark.webp" alt="المزاريگ أستوديو ألعاب"><button id="play" onclick="location.href='index.html'">العب فارس المملكة</button><button onclick="location.href=SITE">آخر نسخة أونلاين</button><button onclick="window.close()">خروج</button><p id="st">جاري فحص التحديثات...</p></div><div class="art" role="img" aria-label="فارس المملكة"></div>
 <script>
-const SITE='https://alexander19958.github.io/Medevirl-IQL-Beta-1/',VERSION='1.3.0';
-fetch(SITE+'version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{st.textContent=v.version===VERSION?'نسختك محدثة ('+VERSION+')':'يوجد تحديث '+v.version+'، العب النسخة الأونلاين'}).catch(()=>{st.textContent='ماكو اتصال بموقع اللعبة، تكدر تلعب النسخة المثبتة'});
+const SITE='https://alexander19958.github.io/Medevirl-IQL-Beta-1/',VERSION='1.4.0';
+fetch(SITE+'version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{st.textContent=v.version===VERSION?'نسختك محدثة ('+VERSION+')':'يوجد تحديث '+v.version+'، العب النسخة الأونلاين'}).catch(()=>{st.textContent='تعذر فحص التحديثات، تكدر تلعب النسخة المثبتة'});
 </script></body></html>

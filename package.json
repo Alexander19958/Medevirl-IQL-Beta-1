@@ -1,9 +1,9 @@
 {
-  "name": "medieval-kingdom",
-  "productName": "Medieval Kingdom",
-  "version": "1.1.0",
+  "name": "knight-of-the-kingdom",
+  "productName": "Knight of the Kingdom",
+  "version": "1.4.0",
   "description": "Medieval farming, trading and war game",
-  "author": "Saif",
+  "author": "Al-Mazareeg Game Studio",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -14,14 +14,20 @@
     "electron-builder": "26.18.1"
   },
   "build": {
-    "appId": "game.medievalkingdom",
+    "appId": "studio.almazareeg.knightofthekingdom",
     "files": [
       "index.html",
       "main.js",
       "css/**",
       "js/**",
       "lib/**",
-      "launcher.html"
-    ]
+      "launcher.html",
+      "assets/**",
+      "fonts/**",
+      "version.json"
+    ],
+    "win": {
+      "icon": "assets/icon.png"
+    }
   }
 }

@@ -1,0 +1,12 @@
+/* هوية المزاريگ: فارس المملكة */
+@font-face{font-family:Kufi;font-weight:400;src:url(../fonts/noto-kufi-arabic-arabic-400-normal.woff2)}@font-face{font-family:Kufi;font-weight:700 900;src:url(../fonts/noto-kufi-arabic-arabic-900-normal.woff2)}
+@font-face{font-family:Kufi;font-weight:400;unicode-range:U+0000-00FF;src:url(../fonts/noto-kufi-arabic-latin-400-normal.woff2)}@font-face{font-family:Kufi;font-weight:700 900;unicode-range:U+0000-00FF;src:url(../fonts/noto-kufi-arabic-latin-900-normal.woff2)}
+:root{--gold:#E21B2D;--ink:#FFFFFF;--iron:linear-gradient(180deg,rgba(29,30,37,.96),rgba(16,17,22,.97))}
+body{font-family:Kufi,Tahoma,sans-serif;font-size:14px;background:#101116}button,input,textarea{font-family:Kufi,Tahoma,sans-serif}
+button{background:#1c1d24;border-color:#3a3c46;border-radius:6px}button:hover:not(:disabled){border-color:#E21B2D}
+#tabs button.on{background:linear-gradient(#E21B2D,#B51225);color:#fff;border-color:#fff3}#acts button.on,#acts button.card.on{background:#B51225;border-color:#E21B2D}#acts em,#quest em,#quest small,.res small,#top small{color:#ff6b78}
+.who b{background:#B51225;border-color:#fff}#town,#net>div,.sheet{background:#14151b;border-color:#E21B2D}#play{background:linear-gradient(#E21B2D,#B51225);border-color:#fff5}
+#menu{background:linear-gradient(rgba(16,17,22,.9),rgba(16,17,22,.96)),url(../assets/pattern.webp);display:grid;grid-template-columns:repeat(2,minmax(0,250px));justify-content:center;align-content:safe center;gap:8px}#menu[hidden]{display:none}
+#menu>h1,#menu>p,#menu>img,#menu>#play,#menu>#code,#menu>#credit{grid-column:1/-1;justify-self:center}#menu>p{font-size:12px;color:#E2E3E5}#menu>p:first-of-type,#menu h1:empty{display:none}#menu button{min-width:0;width:100%;font-size:15px}#menu>#play{max-width:508px;font-size:19px}#menu label{display:flex;gap:6px;align-items:center;font-size:12px}#menu input[type=range]{accent-color:#E21B2D;width:100%}
+#menu h1{font-family:Kufi,sans-serif;font-size:24px;color:#fff;border:0}#logo{height:min(27vh,230px)}#credit{height:44px;opacity:.95}
+#splash{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#101116;transition:opacity .6s;cursor:pointer}#splash img{width:min(70vw,460px)}#splash p{margin:0;color:#E2E3E5;border-top:3px solid #E21B2D;padding-top:10px;font-weight:900}#splash.out{opacity:0;pointer-events:none}
