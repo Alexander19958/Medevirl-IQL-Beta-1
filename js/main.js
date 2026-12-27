@@ -21,4 +21,4 @@ else if(world.hidden){if(mode)walk(dt);S.raid-=dt;if(S.raid<=0){S.raid=150/S.dif
 life(dt,now/1000);sky(now/1000);rain(dt,now/1000);ambient(now/1000);tick+=dt;if(tick>1){tick=0;work();quest();hud();
 if((S.clock=(S.clock||0)+1)>=30){S.clock=0;S.day++;for(const k in GOODS)S.price[k]=Math.round(GOODS[k].sell*(.7+Math.random()*.7));if(tab==='market')ui()}
 try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-cam.position.set(T.x+Math.sin(ang)*dist,dist*.65,T.z+Math.cos(ang)*dist);cam.lookAt(T);ride(dt);if(battle||mode)look();if(battle&&battle.shake>0&&dt){battle.shake-=dt;cam.position.x+=(Math.random()-.5)*.15;cam.position.y+=(Math.random()-.5)*.15}else arm.visible=me.visible=false;ren.render(scene,cam)});
+cam.position.set(T.x+Math.sin(ang)*dist,dist*.65,T.z+Math.cos(ang)*dist);cam.lookAt(T);ride(dt);if(battle||mode)look();if(battle&&battle.shake>0&&dt){battle.shake-=dt;cam.position.x+=(Math.random()-.5)*.15;cam.position.y+=(Math.random()-.5)*.15}else{arm.visible=false;me.visible=true}ren.render(scene,cam)});
