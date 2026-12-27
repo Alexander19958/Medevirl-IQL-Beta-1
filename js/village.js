@@ -15,8 +15,8 @@ for(let i=0;i<7;i++)person([0x5a4a3a,0x44505a,0x6a5038][i%3],[-18,-9,3,16]);
 const farmer=()=>person(0x4d6b2c,[-5,5,-4,4]);for(let i=0;i<S.farmers;i++)farmer();
 const T=new THREE.Vector3(),goal=new THREE.Vector3(),map=$('map'),mx=map.getContext('2d');
 map.onclick=e=>{const r=map.getBoundingClientRect();goal.set((e.clientX-r.left)/r.width*48-24,0,(e.clientY-r.top)/r.height*48-24)};
-function drawMap(){const P=v=>(v+24)/48*130,R=(c,x,z,w,h)=>{mx.fillStyle=c;mx.fillRect(P(x-w/2),P(z-h/2),w/48*130,h/48*130)};
-R('#6f9147',0,0,48,48);R('#4a86ad',-22,0,5,48);R('#b59a6a',-1.5,5.2,37,1.4);R('#a8a293',0,-11,9,5);R('#6b4527',0,0,10,8);R('#c2452f',-9,0,4,3);R('#4a5566',9,0,4,3);R('#d8c49a',-14,10,7,10);R('#c9b37a',14.5,-6,9,8);R('#3b2b33',0,17,11,4);
+function drawMap(){const P=v=>(v+32)/64*130,R=(c,x,z,w,h)=>{mx.fillStyle=c;mx.fillRect(P(x-w/2),P(z-h/2),w/64*130,h/64*130)};
+R('#6f9147',0,0,64,64);R('#4a86ad',-22,0,5,64);R('#b59a6a',-1.5,5.2,37,1.4);R('#a8a293',0,-11,9,5);R('#6b4527',0,0,10,8);R('#c2452f',-9,0,4,3);R('#4a5566',9,0,4,3);R('#d8c49a',-14,10,7,10);R('#c9b37a',14.5,-6,9,8);R('#3b2b33',0,17,11,4);
 beasts.concat(folk).forEach(g=>R('#fff',g.position.x,g.position.z,.8,.8));if(battle)battle.units.forEach(u=>u.hp>0&&R(u.side?'#e00':'#5af',u.g.position.x,u.g.position.z,1.2,1.2));
 mx.strokeStyle='#ffe14d';mx.lineWidth=2;mx.strokeRect(P(T.x)-10,P(T.z)-10,20,20);mx.fillStyle='#fff';mx.font='10px sans-serif';mx.textAlign='center';[['القلعة',0,-15],['القرية',-14,3],['المرعى',14,-12],['العدو',0,22],['السوق',-9,-3],['الثكنة',9,-3]].forEach(l=>mx.fillText(l[0],P(l[1]),P(l[2])))}
 function life(dt,t){beasts.concat(folk).forEach((g,i)=>{const u=g.userData,a=u.area;if(!u.to)u.to=new THREE.Vector3(rnd(a[0],a[1]),0,rnd(a[2],a[3]));const d=u.to.clone().sub(g.position);d.y=0;if(d.length()<.2){if(Math.random()<dt*.5)u.to=null;g.position.y=0;return}d.normalize();g.position.addScaledVector(d,dt*1.3);g.position.y=Math.abs(Math.sin(t*7+i))*.08;g.rotation.y=Math.atan2(d.x,d.z)});T.lerp(goal,Math.min(1,dt*5));drawMap()}

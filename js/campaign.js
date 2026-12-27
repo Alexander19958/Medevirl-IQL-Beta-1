@@ -16,7 +16,7 @@ $('wbtn').onclick=()=>{world.hidden=false;dest=null;townUI()};
 wc.onclick=e=>{const r=wc.getBoundingClientRect();dest=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height];at=-1;townUI()};
 function worldStep(dt){const w=wc.width=wc.clientWidth,h=wc.height=wc.clientHeight;safe-=dt;
 if(dest){const dx=dest[0]-W.x,dy=dest[1]-W.y,l=Math.hypot(dx,dy),v=dt*.14*(1+.15*bl('stable'));
-if(l<=v){W.x=dest[0];W.y=dest[1];dest=null;at=TOWNS.findIndex(t=>Math.hypot(t[1]-W.x,t[2]-W.y)<.06);townUI()}else{W.x+=dx/l*v;W.y+=dy/l*v}
+if(l<=v){W.x=dest[0];W.y=dest[1];dest=null;at=TOWNS.findIndex(t=>Math.hypot(t[1]-W.x,t[2]-W.y)<.03);townUI()}else{W.x+=dx/l*v;W.y+=dy/l*v}
 W.bands.forEach(b=>{const bx=W.x-b[0],by=W.y-b[1],d=Math.hypot(bx,by)||1,m=dt*(d<.22?.07:.02);b[0]+=(d<.22?bx/d:Math.sin(performance.now()/3000+b[2]))*m;b[1]+=(d<.22?by/d:Math.cos(performance.now()/4000+b[2]))*m;b[0]=Math.max(.05,Math.min(.95,b[0]));b[1]=Math.max(.05,Math.min(.95,b[1]))});
 const i=W.bands.findIndex(b=>Math.hypot(W.x-b[0],W.y-b[1])<.035);if(i>=0&&safe<=0){safe=6;dest=null;const b=W.bands[i];if(!power())say('عصابة اعترضتك ولا جنود معك.'),$('town').firstChild.textContent='عصابة اعترضتك، جنّد جنوداً.';else{campFight(b[2],won=>{if(won)W.bands[i]=[Math.random()*.8+.1,.1+Math.random()*.4,Math.round(b[2]*1.3)]});return}}}
 wx.fillStyle='#5f5a3c';wx.fillRect(0,0,w,h);wx.strokeStyle='#3f6478';wx.lineWidth=9;wx.beginPath();wx.moveTo(w*.35,0);wx.bezierCurveTo(w*.2,h*.5,w*.75,h*.5,w*.9,h);wx.stroke();

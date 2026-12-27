@@ -10,16 +10,16 @@ const PLACES={'القلعة':[0,-6],'المزرعة':[0,6],'القرية':[-13,6
 function travel(x,z){goal.set(x,0,z);if(mode&&!battle){me.position.set(x,0,z);myFace=Math.atan2(-x,-z-2)}}
 {const d=document.createElement('div');d.id='travel';for(const[n,p]of Object.entries(PLACES))d.appendChild(btn(n,()=>travel(p[0],p[1])));
 const big=btn('تكبير الخريطة',()=>map.classList.toggle('big'));d.appendChild(big);view.appendChild(d)}
-map.onclick=e=>{const r=map.getBoundingClientRect();travel((e.clientX-r.left)/r.width*48-24,(e.clientY-r.top)/r.height*48-24)};
+map.onclick=e=>{const r=map.getBoundingClientRect();travel((e.clientX-r.left)/r.width*64-32,(e.clientY-r.top)/r.height*64-32)};
 addEventListener('keydown',e=>{if(!menu.hidden||battle)return;if(e.code==='KeyM')map.classList.toggle('big');if(!mode&&/^(Key[WASD]|Arrow)/.test(e.code)){e.preventDefault();keys[e.code]=true}});
 // منظور من فوق: WASD تحرك الكاميرا. وأثناء المشي سرعة أعلى
 const walk1=walk;walk=dt=>{const x=me.position.x,z=me.position.z;walk1(dt);me.position.x+=(me.position.x-x)*.6;me.position.z+=(me.position.z-z)*.6};
 let prev=performance.now();const at0=new THREE.Vector3();
 (function tick(now){const dt=Math.min(((now||prev)-prev)/1000,.1);prev=now||prev;
 if(menu.hidden){if(!mode&&!battle&&world.hidden){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0),c=Math.cos(ang),n=Math.sin(ang);
-goal.x=Math.max(-20,Math.min(20,goal.x+(s*c-f*n)*dt*16));goal.z=Math.max(-20,Math.min(20,goal.z+(-s*n-f*c)*dt*16))}
+goal.x=Math.max(-32,Math.min(32,goal.x+(s*c-f*n)*dt*16));goal.z=Math.max(-32,Math.min(32,goal.z+(-s*n-f*c)*dt*16))}
 const moving=at0.distanceTo(steed.position)>.01;at0.copy(steed.position);mixers.forEach(m=>m.update(moving?dt:0))}
 requestAnimationFrame(tick)})();
 // خريطة الحملة: سفر أسرع، والضغط قرب مدينة يقصدها مباشرة
 const ws0=worldStep;worldStep=dt=>ws0(dt*1.8);
-const wc0=wc.onclick;wc.onclick=e=>{wc0(e);const t=TOWNS.find(t=>Math.hypot(t[1]-dest[0],t[2]-dest[1])<.08);if(t)dest=[t[1],t[2]]};
+const wc0=wc.onclick;wc.onclick=e=>{wc0(e);const t=TOWNS.find(t=>Math.hypot(t[1]-dest[0],t[2]-dest[1])<.035);if(t)dest=[t[1],t[2]]};
