@@ -14,7 +14,7 @@ document.querySelectorAll('#pad button').forEach(b=>{b.onpointerdown=()=>press(b
 S.plots.forEach((_,i)=>drawPlot(i));drawArmy();drawWalls();ui();
 let last=performance.now(),tick=0;
 ren.setAnimationLoop(now=>{const dt=menu.hidden?Math.min((now-last)/1000,.1):0;last=now;if(!S)return;
-S.plots.forEach((p,i)=>{if(!p.crop)return;p.age+=dt*(1+.2*rk('farm')+.15*bl('mill'));const k=Math.min(1,p.age/CROPS[p.crop].t);plants[i].children.forEach(u=>u.scale.setScalar(.25+.75*k));soils[i].material.color.set(k<1?0x6b4527:0xb58a3c)});
+S.plots.forEach((p,i)=>{if(!p.crop)return;p.age+=dt*(typeof grow==='function'?grow():1);const k=Math.min(1,p.age/CROPS[p.crop].t);plants[i].children.forEach(u=>u.scale.setScalar(.25+.75*k));soils[i].material.color.set(k<1?0x6b4527:0xb58a3c)});
 tribute(dt);if(!world.hidden&&!battle)worldStep(dt);
 if(battle)step(dt);
 else if(world.hidden){if(mode)walk(dt);S.raid-=dt;if(S.raid<=0){S.raid=150/S.diff;fight(true)}}

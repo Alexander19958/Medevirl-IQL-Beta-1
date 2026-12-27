@@ -1,5 +1,6 @@
 // إصلاح السور والمباني المتداخلة، وتحسين القلعة والمعسكر
 {BLD.chapel[3]=-10.2;BLD.tower[3]=9.2;BLD.tower[4]=-11.5;drawBuildings();
+if(S.wall>6){let back=0;for(let l=6;l<S.wall;l++)back+=l*100;S.gold+=back;S.wall=6;say('صار أقصى مستوى للسور 6، ورجع لك '+back+' ذهب.')}
 const dwc=drawWalls;drawWalls=()=>{const w=S.wall;S.wall=Math.min(w,6);dwc();const h=.4+S.wall*.35;S.wall=w;
 for(const x of[-7,7])for(let z=-14.6;z<=-5.2;z+=.85)box(.65,.35,.42,0x8f8a7e,x,h+.17,z,walls);
 for(let x=-6.2;x<=6.3;x+=.85)box(.42,.35,.65,0x8f8a7e,x,h+.17,-15,walls);dress(walls)};drawWalls();

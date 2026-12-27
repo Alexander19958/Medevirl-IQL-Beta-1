@@ -8,7 +8,7 @@ button{background:linear-gradient(#3a3026,#1d1813);border:1px solid #7a6440;box-
 #panel{max-height:36%;border-top:2px solid var(--gold);box-shadow:0 -4px 16px #000a}
 #tabs{gap:2px;flex-wrap:nowrap;overflow:auto}#tabs button{display:flex;flex-direction:column;align-items:center;min-width:70px;padding:4px 8px;font-size:14px;box-shadow:none;border:1px solid transparent}#tabs button.on{border-color:var(--gold);background:linear-gradient(#5a2a20,#2a140f);color:#ffe2a0}#tabs svg{width:24px;height:24px}
 #acts button.card{display:flex;flex-direction:column;justify-content:center;min-width:130px;min-height:58px;padding:6px 12px}#acts em{font-style:normal;color:var(--gold);font-size:14px}
-#travel{flex-direction:column;max-width:140px}#travel button:not(#tbtn){display:none}#travel.open button{display:block}
+#travel{flex-direction:column;max-width:140px}#travel button:not(#tbtn){display:none}#travel.open{flex-direction:row;flex-wrap:wrap;max-width:min(430px,60vw)}#travel.open button:not(#tbtn){display:block}
 #menu{background:radial-gradient(ellipse at center,rgba(20,14,10,.6),rgba(0,0,0,.95));gap:10px}#menu h1{font-family:'Aref Ruqaa',Amiri,serif;font-size:clamp(34px,7vw,68px);text-shadow:0 4px 0 #3a1510,0 0 30px #000;border-bottom:2px solid var(--gold);padding:0 30px}#menu button{min-width:280px;font-size:19px}#play{background:linear-gradient(#7a2e22,#3d140f);border-color:var(--gold);font-weight:700}
 #town{background:var(--iron)}
 @media(max-width:600px){.res{min-width:0;padding:0 6px}.who i{width:70px}#quest{display:none}}

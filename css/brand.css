@@ -15,3 +15,4 @@ button{background:#1c1d24;border-color:#3a3c46;border-radius:6px}button:hover:no
 .up{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #fff2;padding:6px 0;text-align:start}.up small{display:block;color:#aaa}#town table{margin:auto;border-collapse:collapse}#town td,#town th,#emp td,#emp th{padding:2px 10px}#town{max-height:55%}
 #wscroll{flex:1;min-height:0;overflow:auto;direction:ltr}#wscroll #wc{display:block;width:230%;height:230%;flex:none}#town{max-height:44%}
 #town table{font-size:12px}#emp .sheet table{display:block;overflow-x:auto}
+#vbtn{height:34px;padding:0 4px;font-size:11px;white-space:nowrap;overflow:hidden}

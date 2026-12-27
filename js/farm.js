@@ -26,5 +26,4 @@ c.state.textContent=!p.open?'اشترِ بـ 80':!k?'ازرع '+CROPS[seed].n:do
 rows.forEach(({k,pick,td})=>{const c=CROPS[k];pick.classList.toggle('on',k===seed);[c.seed,S.price[k],Math.ceil(c.t/grow())+' ث',S.price[k]*(1+S.fert)-c.seed,S.inv[k]].forEach((v,i)=>td[i].textContent=v)})}
 const fbtn=btn('إدارة المزرعة',()=>{fm.hidden=false;farmUI()});fbtn.id='fbtn';document.body.appendChild(fbtn);
 addEventListener('keydown',e=>{if(e.code==='KeyP'&&!battle&&menu.hidden){fm.hidden=!fm.hidden;if(document.exitPointerLock)document.exitPointerLock();farmUI()}});
-setInterval(()=>{if(battle)fm.hidden=true;if(!menu.hidden)return;const x=grow()/(1+.2*rk('farm')+.15*bl('mill'))-1;
-S.plots.forEach(p=>{if(p.crop)p.age=Math.max(0,p.age+x*(1+.2*rk('farm')+.15*bl('mill')))});ground.material.color.setHex(season()[2]);farmUI()},1000);
+setInterval(()=>{if(battle)fm.hidden=true;if(!menu.hidden)return;ground.material.color.setHex(season()[2]);farmUI()},1000);

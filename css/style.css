@@ -16,7 +16,7 @@ button:hover{border-color:var(--gold)}button:focus-visible{outline:2px solid var
 #world{position:fixed;inset:0;z-index:3;display:flex;flex-direction:column;background:#12100e}#world[hidden],.battle #wbtn{display:none}#wc{flex:1;min-height:0;width:100%;cursor:pointer}#town{padding:8px;max-height:40%;overflow:auto;border-top:1px solid var(--gold);text-align:center}#town button{margin:3px}
 #wbtn{position:absolute;right:10px;top:150px;z-index:1;background:var(--iron)}
 #menu{position:fixed;inset:0;z-index:4;background:var(--iron);display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:8px;padding:20px;text-align:center;overflow:auto}#menu[hidden]{display:none}#menu h1{color:var(--gold);margin:0}#menu p{max-width:34em;margin:0}#menu button{min-width:220px}#mbtn{position:absolute;right:10px;top:196px;z-index:1;background:var(--iron)}
-#vbtn{:absolute;right:10px;top:104px;z-index:1;background:var(--iron)}
+#vbtn{position:absolute;right:10px;top:104px;z-index:1;background:var(--iron)}
 #pad{position:absolute;right:10px;bottom:var(--ph,10px);display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-end;max-width:200px}#pad[hidden],#pad button[hidden]{display:none}#pad button{min-width:48px;min-height:44px;background:var(--iron);user-select:none;touch-action:none}
 #view::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 30px rgba(0,0,0,.55)}
 #bars{position:absolute;inset:0;pointer-events:none;z-index:1}#bars[hidden]{display:none}#bars i{position:absolute;left:12px;bottom:34px;height:12px;background:#8e2b22;border:1px solid #000}#bars i+i{bottom:18px;height:7px;background:#b59455}#bars b{position:absolute;left:50%;top:50%;translate:-50% -50%;opacity:.7}
