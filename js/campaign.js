@@ -4,7 +4,7 @@ const TOWNS=[['قلعتك',.5,.8,{}],['بغداد',.72,.7,{wheat:1.5,wool:.7,gra
 let dest=null,at=-1,safe=0,pay=0;
 function townUI(){const el=$('town'),a=[];const t=TOWNS[at],mk=(x,f,off)=>{const b=btn(x,()=>{f();townUI();hud()});b.disabled=!!off;a.push(b)};
 const head=document.createElement('div');head.textContent=`الذهب ${S.gold}، الجنود ${S.sword+S.archer}. `+(t?'أنت في '+t[0]:'اضغط على الخريطة للسفر.');a.push(head);
-if(t&&t[4]){if(W.own[at]){const i=at;W.gar=W.gar||{};head.textContent+=` (تحت حكمك، الحامية ${W.gar[i]||0})`;mk('اترك 3 سيّافين حامية',()=>{S.sword-=3;W.gar[i]=(W.gar[i]||0)+3;drawArmy()},S.sword<3)}else mk(`حاصر ${t[0]} (قوة ${t[4]})`,()=>{const i=at;campFight(t[4],won=>{if(won)W.own[i]=true})},!power())}
+if(t&&t[4]){if(W.own[at]){}else mk(`حاصر ${t[0]} (قوة ${t[4]})`,()=>{const i=at;campFight(t[4],won=>{if(won)W.own[i]=true})},!power())}
 else if(at>0){for(const k in GOODS){const price=Math.round(GOODS[k].sell*(t[3][k]||1)),cost=Math.ceil(price*1.15);mk(`اشترِ ${GOODS[k].n} ${cost}`,()=>{S.gold-=cost;S.inv[k]++},S.gold<cost);mk(`بع ${GOODS[k].n} ${price} (${S.inv[k]})`,()=>{S.gold+=Math.round(price*(1+.1*rk('trade')));S.inv[k]--},!S.inv[k])}
 const J=S.job;if(!J){const ks=Object.keys(GOODS),k=ks[(at+S.day)%ks.length],n=3+(S.day%4),pay=Math.round(GOODS[k].sell*n*2);mk(`اقبل طلبية: ${n} ${GOODS[k].n} إلى ${TOWNS[at%4+1][0]} مقابل ${pay}`,()=>S.job={to:at%4+1,k,n,pay})}else if(J.to===at)mk(`سلّم ${J.n} ${GOODS[J.k].n} واستلم ${J.pay}`,()=>{S.inv[J.k]-=J.n;S.gold+=J.pay;S.job=null;gain(30)},S.inv[J.k]<J.n);else mk(`الغِ طلبية ${TOWNS[J.to][0]}: ${J.n} ${GOODS[J.k].n}`,()=>S.job=null);
 mk('جنّد سيّافاً (40)',()=>{S.gold-=40;S.sword++;drawArmy()},S.gold<40);mk('جنّد رامياً (60)',()=>{S.gold-=60;S.archer++;drawArmy()},S.gold<60)}
