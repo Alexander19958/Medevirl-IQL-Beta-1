@@ -1,4 +1,4 @@
-const QUESTS=[['جنّد 5 جنود',()=>S.sword+S.archer>=5,100],['ابنِ الحدادة',()=>bl('smith'),150],['ابلغ المستوى 3',()=>S.lv>=3,200],['احتل حصن الذئاب',()=>W.own[5],400],['احتل قلعة الغراب',()=>W.own[6],1000],['اهزم ملك الأعداء',()=>S.king,3000]];
+const QUESTS=[['جنّد 5 جنود',()=>S.sword+S.archer>=5,100],['ابنِ الحدادة',()=>bl('smith'),150],['ابلغ المستوى 3',()=>S.lv>=3,200],['احتل حصن الذئاب',()=>W.own[5],400],['احتل قلعة الغراب',()=>W.own[6],1000],['احتل قلعة النسر',()=>typeof CASTLE3!=='undefined'&&W.own[CASTLE3],600],['اهزم ملك الأعداء',()=>S.king,3000]];
 S.q=S.q||0;
 function quest(){const q=QUESTS[S.q];if(!q||!q[1]())return;S.q++;S.gold+=q[2];snd(880,.4);say(S.q===QUESTS.length?'أصبحت ملك البلاد! أكملت كل المهام.':'أكملت المهمة، مكافأتك '+q[2]+' ذهب.')}
 let ac;function snd(f,d=.12,type='triangle'){if(S.mute)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}

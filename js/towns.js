@@ -7,3 +7,4 @@ for(const[n,x,y,f,sp]of[['النجف',.62,.87,1,{cloth:.7,gems:.8,wheat:1.4}],['
 const NAMES=['المدائن','أبو غريب','الفاو','القرنة','تلعفر','سنجار','شقلاوة','الزاب','المشخاب','الحيرة','عين التمر','الهندية','هيت','حديثة','بلدروز','خانقين','الحويجة','الدبس'];let k=0;
 for(const c of[...MAIN])for(const[dx,dy]of[[-.065,.045],[.06,-.05]]){const t=TOWNS[c],cheap=['wheat','wool','egg','milk','carrot'][k%5];const i=TOWNS.push(['قرية '+NAMES[k%NAMES.length],Math.max(.04,Math.min(.96,t[1]+dx)),Math.max(.05,Math.min(.95,t[2]+dy)),{[cheap]:.6},0,c])-1;CITIES.push(i);realm[i]=realm[c];k++}
 TOWNS.forEach((t,i)=>t[6]=realm[i])}
+const CASTLE3=TOWNS.push(['قلعة النسر',.93,.42,{},240])-1;

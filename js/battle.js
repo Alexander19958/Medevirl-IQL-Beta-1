@@ -1,7 +1,7 @@
 const keys={};let follow=false,defend=null;
 function fight(raid,pow){if(battle)return;const units=[],arrows=[];
 function unit(side,bow,x,z,hp,c){const g=soldier(c,bow);g.position.set(x,0,z);if(!side)hp*=(1+.2*(S.tier||0))*(1+.15*rk('lead')+.1*bl('chapel'));const u={g,side,bow,hp,max:hp,cd:Math.random()};const bar=new THREE.Sprite(new THREE.SpriteMaterial({color:side?0xc0392b:0x58a05a}));bar.position.y=2.05;bar.scale.set(.42,.045,1);g.add(bar);u.bar=bar;units.push(u);return u}
-const ns=arena?0:Math.min(defend?defend.s:S.sword,14),na=arena?0:Math.min(defend?defend.a:S.archer,10),ne=arena?3:Math.max(3,Math.min(30,Math.round((pow||foe())*(raid?.8:1)/12)));
+const ns=arena?0:Math.min(defend?defend.s:S.sword,defend&&S.gfx!==2?30:14),na=arena?0:Math.min(defend?defend.a:S.archer,defend&&S.gfx!==2?20:10),ne=arena?3:Math.max(3,Math.min(30,Math.round((pow||foe())*(raid?.8:1)/12)));
 for(let i=0;i<ns;i++)unit(0,false,-7+i,8,45,0x2c3d55);for(let i=0;i<na;i++)unit(0,true,-5+i,6.5,28,0x3c4a30);
 for(let i=0;i<ne;i++)unit(1,i%4===3,-9+(i%10)*2,19+Math.floor(i/10)*1.5,Math.max(15,28+S.level*3-(raid?S.wall*3:0)),0x4a1c18);
 units.filter(u=>u.side).forEach((u,i)=>{if(i%5===2){const m=steed.clone();m.visible=true;m.position.set(0,-.75,0);m.rotation.set(0,0,0);u.g.add(m);u.g.position.y=.75;u.fast=true}else if(i%5===0){u.hp=u.max=u.hp*1.8;u.g.scale.setScalar(1.15)}});

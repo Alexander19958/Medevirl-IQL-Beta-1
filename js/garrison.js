@@ -25,13 +25,18 @@ const town1=townUI;townUI=()=>{town1();if(at>=0&&TOWNS[at]&&TOWNS[at][4])garriso
 // الهجوم على قلعة: قُد الدفاع أو دع الحامية تقاتل
 const card=(id)=>{const d=document.createElement('div');d.id=id;d.hidden=true;document.body.appendChild(d);return d},alarm=card('alarm'),van=card('caravan');
 const fill=(c,text,opts)=>{c.replaceChildren();const p=document.createElement('p');p.textContent=text;c.appendChild(p);opts.forEach(([t,f,off])=>{const b=btn(t,f);b.disabled=!!off;c.appendChild(b)});c.hidden=false};
-function finish(i,won,left){const g=gar(i),lost=[g.s-left.s,g.a-left.a];g.s=left.s;g.a=left.a;delete S.pending;
+function finish(i,won,left){if(S.pending!=i&&S.leading!=i)return;delete S.leading;S.timer.c=0;const g=gar(i),lost=[g.s-left.s,g.a-left.a];g.s=left.s;g.a=left.a;delete S.pending;
 if(won)say(`صمدت ${TOWNS[i][0]}! الخسائر ${lost[0]} سيّافين و${lost[1]} رماة`);else{S.sword+=g.s;S.archer+=g.a;delete W.gar[i];delete W.own[i];drawArmy();say(`سقطت ${TOWNS[i][0]}! الخسائر ${lost[0]+lost[1]}${g.s+g.a?'، وانسحب الباقي لجيشك':''}`)}save();hud()}
-function auto(i){const r=sim(gar(i),attack(i));finish(i,r.won,r)}
-function lead(i){const g=gar(i);world.hidden=true;defend={i,s:g.s,a:g.a};fight(false,attack(i));defend=null}
+function auto(i){if(S.pending!=i)return;const r=sim(gar(i),attack(i));finish(i,r.won,r)}
+function lead(i){if(S.pending!=i||battle)return;const g=gar(i);world.hidden=true;S.leading=+i;save();defend={i,s:g.s,a:g.a};fight(false,attack(i));const d=defend;defend=null;if(!battle)return;
+const n=bow=>battle.units.filter(u=>!u.side&&u!==battle.hero&&!!u.bow===bow).length;battle.cap={s:n(false),a:n(true)};battle.res={s:d.s-n(false),a:d.a-n(true)};battle.wave=0}
+function reinforce(B){const now=performance.now();if(!B.res||now<B.wave)return;for(const[k,bow]of[['s',false],['a',true]]){if(!B.res[k]||B.units.filter(u=>!u.side&&u!==B.hero&&!!u.bow===bow&&u.hp>0).length>=B.cap[k])continue;B.res[k]--;B.wave=now+250;
+const g=soldier(bow?0x3c4a30:0x2c3d55,bow);g.position.set(-8+Math.random()*16,0,3+Math.random()*2);const hp=(bow?28:45)*hpM(),bar=new THREE.Sprite(new THREE.SpriteMaterial({color:0x58a05a}));bar.position.y=2.05;bar.scale.set(.42,.045,1);g.add(bar);
+const ring=new THREE.Mesh(new THREE.RingGeometry(.42,.54,20),new THREE.MeshBasicMaterial({color:0xE21B2D,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.06;g.add(ring);B.units.push({g,bar,ring,side:0,bow,hp,max:hp,cd:Math.random()})}}
 window.GAR.auto=auto;window.GAR.lead=lead;
-counter=()=>{if(S.pending!==undefined)return;const owned=Object.keys(W.own);if(!owned.length)return;const i=owned.find(k=>+k>(W.lastHit??-1))??owned[0];W.lastHit=+i;const g=gar(i);
-if(!(g.s+g.a)){delete W.own[i];delete W.gar[i];say(`سقطت ${TOWNS[i][0]} لأنها بلا حامية`)}else{S.pending=+i;snd('horn')}save()};
+counter=()=>{if(S.pending!==undefined||S.leading!==undefined)return;const owned=Object.keys(W.own).filter(k=>{const g=W.gar[k];return g&&g.s+g.a>0});if(!owned.length)return;
+const i=owned.find(k=>+k>(W.lastHit??-1))??owned[0];W.lastHit=+i;S.pending=+i;snd('horn');save()};
+let ownSig=Object.keys(W.own).join();setInterval(()=>{const s=Object.keys(W.own).join();if(s!==ownSig){ownSig=s;S.timer.c=0}},400);
 setInterval(()=>{const i=S.pending;if(i!==undefined&&!W.own[i]){delete S.pending;return}if(i===undefined||battle||!menu.hidden){alarm.hidden=true;return}if(!alarm.hidden)return;const g=gar(i);
 fill(alarm,`هجوم على ${TOWNS[i][0]}! العدو ${attack(i)} | الحامية ${g.s} سيّافين و${g.a} رماة`,[['قُد الدفاع بنفسك',()=>{alarm.hidden=true;lead(i)}],['دع الحامية تقاتل',()=>{alarm.hidden=true;auto(i)}]])},500);
 window.GAR.finish=finish;
@@ -49,12 +54,13 @@ const p=u.g.position,x=p.x+Math.sin(B.face)*.6,z=p.z+Math.cos(B.face)*.6;for(let
 const shoot1=shoot;shoot=()=>{const B=battle;if(B.ammo<=0){bowOn=false;say('خلصت السهام، رجعت للسيف');return}B.ammo--;const was=B.units.map(u=>u.hp);shoot1();B.shake=.1;B.units.forEach((u,i)=>{if(u.side&&!u.fixed&&u.hp<was[i]){const h=B.hero.g.position,p=u.g.position,l=Math.hypot(p.x-h.x,p.z-h.z)||1;p.x+=(p.x-h.x)/l*.5;p.z+=(p.z-h.z)/l*.5;u.cd=Math.max(u.cd,.6);u.g.userData.hurt=performance.now();snd('hit')}})};
 const fight1=fight;fight=(a,b)=>{const had=battle;fight1(a,b);if(had||!battle)return;van.hidden=alarm.hidden=true;battle.ammo=24;battle.units.filter(u=>!u.side&&u!==battle.hero).forEach(u=>{const r=new THREE.Mesh(new THREE.RingGeometry(.42,.54,20),new THREE.MeshBasicMaterial({color:0xE21B2D,side:THREE.DoubleSide}));r.rotation.x=-Math.PI/2;r.position.y=.06;u.g.add(r);u.ring=r})};
 const ORD=[['⚔ هجوم','#E21B2D'],['➜ اتباع','#3d8bff'],['■ ثبات','#e8c35a']];
-const step2=step;step=dt=>{const B=battle,now=performance.now();if(keys.KeyB&&(stam<6||now<broken)){keys.KeyB=false;if(now>broken){broken=now+1500;say('انكسر صدك! استرد أنفاسك')}}step2(dt);if(battle!==B)return;
+const step2=step;step=dt=>{const B=battle,now=performance.now();if(keys.KeyB&&(stam<6||now<broken)){keys.KeyB=false;if(now>broken){broken=now+1500;say('انكسر صدك! استرد أنفاسك')}}reinforce(B);step2(dt);if(battle!==B)return;
 const[t,c]=ORD[+follow];hud2.firstChild.textContent=t;hud2.firstChild.style.background=c;B.units.forEach(u=>{if(u.ring){u.ring.material.color.set(c);u.ring.visible=u.hp>0}});
-hud2.lastChild.textContent=bowOn?`🏹 ${B.ammo} سهم${B.hero.cd>0?' ⏳':''}`:'🗡 السيف'};
+hud2.lastChild.textContent=bowOn?`🏹 ${B.ammo} سهم${B.hero.cd>0?' ⏳':''}`:'🗡 السيف';if(B.res&&B.res.s+B.res.a)hud2.lastChild.textContent+=` | احتياط ${B.res.s+B.res.a}`};
 setInterval(()=>hud2.hidden=!battle,200);
 // التقدّم نحو العرش
 const goal2=document.createElement('div');goal2.id='throne';const castles=()=>TOWNS.map((t,i)=>i).filter(i=>TOWNS[i][4]);
-const progress=()=>{const c=castles(),n=c.filter(i=>W.own[i]).length+(S.king?1:0);return{n,total:c.length+1,pct:Math.round(n/(c.length+1)*100),list:c.map(i=>(W.own[i]?'✓ ':'✗ ')+TOWNS[i][0]).join(' | ')+' | '+(S.king?'✓':'✗')+' ملك الأعداء'}};
+const progress=()=>{const c=castles(),n=c.filter(i=>W.own[i]).length+(S.king?1:0);return{n,total:c.length+1,pct:S.king?100:Math.round(n/(c.length+1)*100),list:c.map(i=>(W.own[i]?'✓ ':'✗ ')+TOWNS[i][0]).join(' | ')+' | '+(S.king?'✓':'✗')+' ملك الأعداء'}};
 const hud1=hud;hud=()=>{hud1();const p=progress(),d=document.createElement('div');d.className='res';d.innerHTML='<small>العرش</small><strong></strong>';d.lastChild.textContent=p.pct+'%';d.title=p.list;$('top').appendChild(d)};
+if(S.leading!==undefined){S.pending=S.leading;delete S.leading;auto(S.pending)}
 $('mapwrap').appendChild(goal2);setInterval(()=>{const p=progress();goal2.textContent=`طريق العرش ${p.pct}% — ${p.list}`},700);hud()}

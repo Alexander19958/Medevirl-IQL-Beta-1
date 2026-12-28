@@ -15,7 +15,7 @@ if(tab==='market')for(const k in GOODS){const b=btn(`بيع ${GOODS[k].n}: ${S.i
 if(tab==='army')a.push(btn('جنّد سيّافاً (40)',()=>buy(40,()=>S.sword++)),btn('جنّد رامياً (60)',()=>buy(60,()=>S.archer++)),Object.assign(btn(S.wall<6?`قوِّ السور ${S.wall}/6 (${S.wall*100})`:'السور بأقصى مستوى 6/6',()=>{if(S.wall<6)buy(S.wall*100,()=>S.wall++)}),{disabled:S.wall>=6}));
 if(tab==='village'){for(const k in ANIMALS){const x=ANIMALS[k],b=btn(`اشترِ ${x.n} (${x.cost}) لديك ${S.animals[k]}`,()=>buy(x.cost,()=>{S.animals[k]++;animal(k);goal.set(14,0,-6)}));b.disabled=S.animals[k]>=8;a.push(b)}const f=btn(`وظّف فلاحاً (120) لديك ${S.farmers}`,()=>buy(120,()=>{S.farmers++;farmer();say('الفلاح يحصد ويعيد الزرع تلقائياً.')}));f.disabled=S.farmers>=4;a.push(f)}
 heroTabs(a);
-if(tab==='war'&&W.own[5]&&W.own[6]&&!S.king)a.push(btn('👑 المعركة الأخيرة: ملك الأعداء',()=>{fight(false,700);if(battle)battle.done=won=>{if(won){S.king=true;menu.querySelector('h1').textContent='انتصرت! أنت ملك البلاد';toggle()}}}));
+if(tab==='war'&&!S.king&&window.KING&&KING.ready())a.push(btn('👑 المعركة الأخيرة: ملك الأعداء',()=>KING.start()));
 if(tab==='war')a.push(btn(`اغزُ المعسكر ${S.level} (قوة العدو ${foe()})`,()=>fight(false)),btn('ابدأ من جديد',function(){if(this.dataset.y){try{localStorage.removeItem(KEY)}catch(e){}S=null;location.reload()}else{this.dataset.y=1;this.textContent='اضغط مرة أخرى للتأكيد'}}));
 $('acts').replaceChildren(...a)}
 

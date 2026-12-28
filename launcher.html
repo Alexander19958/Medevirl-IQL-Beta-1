@@ -6,6 +6,6 @@ body{margin:0;min-height:100vh;display:grid;grid-template-columns:1.2fr 1fr;colo
 @media(max-width:700px){body{grid-template-columns:1fr}.art{height:40vh;border:0;border-bottom:8px solid #E21B2D}}</style></head>
 <body><div class="side"><img src="assets/studio-dark.webp" alt="المزاريگ أستوديو ألعاب"><button id="play" onclick="location.href='index.html'">العب فارس المملكة</button><button onclick="location.href=SITE">آخر نسخة أونلاين</button><button onclick="window.close()">خروج</button><p id="st">جاري فحص التحديثات...</p></div><div class="art" role="img" aria-label="فارس المملكة"></div>
 <script>
-const SITE='https://alexander19958.github.io/Medevirl-IQL-Beta-1/',VERSION='1.11.0';
+const SITE='https://alexander19958.github.io/Medevirl-IQL-Beta-1/',VERSION='1.12.0';
 fetch(SITE+'version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{st.textContent=v.version===VERSION?'نسختك محدثة ('+VERSION+')':'يوجد تحديث '+v.version+'، العب النسخة الأونلاين'}).catch(()=>{st.textContent='تعذر فحص التحديثات، تكدر تلعب النسخة المثبتة'});
 </script></body></html>
