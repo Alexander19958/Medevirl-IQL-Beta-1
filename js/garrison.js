@@ -2,20 +2,24 @@
 {const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},int=v=>Math.max(0,Math.floor(+v||0));
 W.gar=W.gar||{};for(const i in W.gar){const g=W.gar[i];W.gar[i]=typeof g==='number'?{s:int(g),a:0}:{s:int(g&&g.s),a:int(g&&g.a)}}
 const gar=i=>W.gar[i]||(W.gar[i]={s:0,a:0}),hpM=()=>(1+.2*(S.tier||0))*(1+.15*rk('lead')+.1*bl('chapel')),dmgM=()=>(1+.2*(S.tier||0))*(1+.15*bl('smith'));
-const defPower=g=>Math.round((g.s*10+g.a*14)*(hpM()+dmgM())/2),attack=i=>Math.round(TOWNS[i][4]*.6*S.diff);
+const defPower=g=>Math.round((g.s*10+g.a*14)*(hpM()+dmgM())/2)+S.wall*15,attack=i=>Math.round(TOWNS[i][4]*.6*S.diff);
 // قتال تلقائي جندي مقابل جندي بنفس أرقام المعركة ثلاثية الأبعاد
-function sim(g,pow){const D=[],E=[];for(let k=0;k<g.s;k++)D.push({hp:45*hpM(),d:11*dmgM(),a:false});for(let k=0;k<g.a;k++)D.push({hp:28*hpM(),d:8*dmgM(),a:true});
-for(let k=0;k<Math.max(3,Math.min(30,Math.round(pow/12)));k++)E.push({hp:Math.max(15,28+S.level*3),d:(7+S.level*.5)*S.diff*.8});
-const hit=(from,to)=>{const live=to.filter(u=>u.hp>0);if(!live.length)return;const front=live.filter(u=>!u.a),pool=front.length?front:live;pool[Math.floor(Math.random()*pool.length)].hp-=from.d*(.8+Math.random()*.4)};
-D.filter(u=>u.a).forEach(u=>hit(u,E));for(let r=0;r<200&&D.some(u=>u.hp>0)&&E.some(u=>u.hp>0);r++){D.forEach(u=>u.hp>0&&hit(u,E));E.forEach(u=>u.hp>0&&hit(u,D))}
-return{won:!E.some(u=>u.hp>0),s:D.filter(u=>!u.a&&u.hp>0).length,a:D.filter(u=>u.a&&u.hp>0).length}}
+function duel(D,E){const hit=(from,to)=>{const live=to.filter(u=>u.hp>0);if(!live.length)return;const front=live.filter(u=>!u.a),pool=front.length?front:live;pool[Math.floor(Math.random()*pool.length)].hp-=from.d*(.8+Math.random()*.4)};
+D.filter(u=>u.a).forEach(u=>hit(u,E));E.filter(u=>u.a).forEach(u=>hit(u,D));for(let r=0;r<400&&D.some(u=>u.hp>0)&&E.some(u=>u.hp>0);r++){D.forEach(u=>u.hp>0&&hit(u,E));E.forEach(u=>u.hp>0&&hit(u,D))}}
+const troops=(s,a,hm,dm,cut)=>{const L=[];for(let k=0;k<s;k++)L.push({hp:Math.max(10,45*hm-cut),d:11*dm,a:false});for(let k=0;k<a;k++)L.push({hp:Math.max(10,28*hm-cut),d:8*dm,a:true});return L};
+const left=L=>({s:L.filter(u=>!u.a&&u.hp>0).length,a:L.filter(u=>u.a&&u.hp>0).length}),wallsHold=p=>S.wall*15*(.85+Math.random()*.3)>=p;
+function sim(g,pow){if(!(g.s+g.a))return{won:wallsHold(pow),s:0,a:0};const D=troops(g.s,g.a,hpM(),dmgM(),0),E=[];
+for(let k=0;k<Math.max(3,Math.min(30,Math.round(pow/12)));k++)E.push({hp:Math.max(10,28+S.level*3-S.wall*2),d:(7+S.level*.5)*S.diff*.8});duel(D,E);return{won:!E.some(u=>u.hp>0),...left(D)}}
+// لاعب ضد لاعب: نفس القواعد، وجيش المهاجم الحقيقي بدل الأعداء
+function versus(g,x){if(!(g.s+g.a)){const won=wallsHold((x.s*10+x.a*14)*(x.hm+x.dm)/2);return{won,s:0,a:0,es:x.s,ea:x.a}}
+const D=troops(g.s,g.a,hpM(),dmgM(),0),E=troops(x.s,x.a,x.hm,x.dm,S.wall*2);duel(D,E);const e=left(E);return{won:!E.some(u=>u.hp>0)||D.some(u=>u.hp>0),...left(D),es:e.s,ea:e.a}}
 const chance=(g,p)=>{let w=0;for(let k=0;k<40;k++)w+=sim(g,p).won;return Math.round(w/40*100)},need=p=>{for(let n=1;n<=60;n++)if(chance({s:n,a:0},p)>=80)return n;return 60};
 // إيداع واسترجاع
 function move(i,key,n){const k=key==='s'?'sword':'archer';if(!W.own[i]||S.pending==i||battle)return 0;const g=gar(i);n=Math.trunc(n);n=n>0?Math.min(n,int(S[k])):-Math.min(-n,g[key]);if(!n)return 0;S[k]-=n;g[key]+=n;drawArmy();save();return n}
-window.GAR={move,gar,defPower,sim,attack};
+window.GAR={move,gar,defPower,sim,versus,attack,hpM,dmgM};
 let qty=3;
 window.garrisonUI=(i,head)=>{const el2=$('town'),box4=document.createElement('div');box4.id='gar';const line=t=>{const d=document.createElement('div');d.textContent=t;box4.appendChild(d);return d};
-if(W.own[i]){const g=gar(i),p=attack(i),c=chance(g,p);head.textContent+=' (تحت حكمك)';line(`الحامية: ${g.s} سيّافين، ${g.a} رماة | القوة الدفاعية ${defPower(g)}`);
+if(W.own[i]){const g=gar(i),p=attack(i),c=chance(g,p);head.textContent+=' (تحت حكمك)';line(`${g.s+g.a?`الحامية: ${g.s} سيّافين، ${g.a} رماة`:'بلا حامية: تعتمد على الأسوار فقط'} | الأسوار ${S.wall}/6 | القوة الدفاعية ${g.s+g.a?defPower(g):S.wall*15}`);
 line(`التهديد ${p} | فرصة الصمود ${c}% | الجاهزية: ${c>=80?'جاهزة':c>=40?'متوسطة':'ضعيفة'} | يُنصح بـ ${need(p)} سيّافين`).style.color=c>=80?'#6fd07a':c>=40?'#e8c35a':'#ff6b78';line(`جيشك المتاح: ${S.sword} سيّافين، ${S.archer} رماة`);
 const row=line(''),inp=document.createElement('input');inp.type='number';inp.min=1;inp.value=qty;inp.id='gqty';inp.setAttribute('aria-label','العدد');inp.style.width='64px';inp.onchange=()=>qty=Math.max(1,int(inp.value));row.appendChild(inp);
 for(const[t,k,dir,off]of[['إيداع سيّافين','s',1,!S.sword],['إيداع رماة','a',1,!S.archer],['استرجاع سيّافين','s',-1,!g.s],['استرجاع رماة','a',-1,!g.a]]){const b=btn(t,()=>{move(i,k,dir*Math.max(1,int(inp.value)));townUI();hud()});b.disabled=off||S.pending==i;row.appendChild(b)}
@@ -28,17 +32,17 @@ const fill=(c,text,opts)=>{c.replaceChildren();const p=document.createElement('p
 function finish(i,won,left){if(S.pending!=i&&S.leading!=i)return;delete S.leading;S.timer.c=0;const g=gar(i),lost=[g.s-left.s,g.a-left.a];g.s=left.s;g.a=left.a;delete S.pending;
 if(won)say(`صمدت ${TOWNS[i][0]}! الخسائر ${lost[0]} سيّافين و${lost[1]} رماة`);else{S.sword+=g.s;S.archer+=g.a;delete W.gar[i];delete W.own[i];drawArmy();say(`سقطت ${TOWNS[i][0]}! الخسائر ${lost[0]+lost[1]}${g.s+g.a?'، وانسحب الباقي لجيشك':''}`)}save();hud()}
 function auto(i){if(S.pending!=i)return;const r=sim(gar(i),attack(i));finish(i,r.won,r)}
-function lead(i){if(S.pending!=i||battle)return;const g=gar(i);world.hidden=true;S.leading=+i;save();defend={i,s:g.s,a:g.a};fight(false,attack(i));const d=defend;defend=null;if(!battle)return;
-const n=bow=>battle.units.filter(u=>!u.side&&u!==battle.hero&&!!u.bow===bow).length;battle.cap={s:n(false),a:n(true)};battle.res={s:d.s-n(false),a:d.a-n(true)};battle.wave=0}
+function lead(i){if(S.pending!=i||battle)return;const g=gar(i);if(!(g.s+g.a))return;world.hidden=true;S.leading=+i;save();defend={i,s:g.s,a:g.a};fight(false,attack(i));const d=defend;defend=null;if(!battle)return;
+const n=bow=>battle.units.filter(u=>!u.side&&u!==battle.hero&&!!u.bow===bow).length;battle.cap={s:n(false),a:n(true)};battle.res={s:d.s-n(false),a:d.a-n(true)};battle.wave=0;battle.units.filter(u=>u.side&&!u.fixed).forEach(u=>u.hp=u.max=Math.max(10,u.hp-S.wall*2))}
 function reinforce(B){const now=performance.now();if(!B.res||now<B.wave)return;for(const[k,bow]of[['s',false],['a',true]]){if(!B.res[k]||B.units.filter(u=>!u.side&&u!==B.hero&&!!u.bow===bow&&u.hp>0).length>=B.cap[k])continue;B.res[k]--;B.wave=now+250;
 const g=soldier(bow?0x3c4a30:0x2c3d55,bow);g.position.set(-8+Math.random()*16,0,3+Math.random()*2);const hp=(bow?28:45)*hpM(),bar=new THREE.Sprite(new THREE.SpriteMaterial({color:0x58a05a}));bar.position.y=2.05;bar.scale.set(.42,.045,1);g.add(bar);
 const ring=new THREE.Mesh(new THREE.RingGeometry(.42,.54,20),new THREE.MeshBasicMaterial({color:0xE21B2D,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.06;g.add(ring);B.units.push({g,bar,ring,side:0,bow,hp,max:hp,cd:Math.random()})}}
 window.GAR.auto=auto;window.GAR.lead=lead;
-counter=()=>{if(S.pending!==undefined||S.leading!==undefined)return;const owned=Object.keys(W.own).filter(k=>{const g=W.gar[k];return g&&g.s+g.a>0});if(!owned.length)return;
+counter=()=>{if(S.pending!==undefined||S.leading!==undefined)return;const owned=Object.keys(W.own).filter(k=>TOWNS[k]&&TOWNS[k][4]);if(!owned.length)return;
 const i=owned.find(k=>+k>(W.lastHit??-1))??owned[0];W.lastHit=+i;S.pending=+i;snd('horn');save()};
 let ownSig=Object.keys(W.own).join();setInterval(()=>{const s=Object.keys(W.own).join();if(s!==ownSig){ownSig=s;S.timer.c=0}},400);
-setInterval(()=>{const i=S.pending;if(i!==undefined&&!W.own[i]){delete S.pending;return}if(i===undefined||battle||!menu.hidden){alarm.hidden=true;return}if(!alarm.hidden)return;const g=gar(i);
-fill(alarm,`هجوم على ${TOWNS[i][0]}! العدو ${attack(i)} | الحامية ${g.s} سيّافين و${g.a} رماة`,[['قُد الدفاع بنفسك',()=>{alarm.hidden=true;lead(i)}],['دع الحامية تقاتل',()=>{alarm.hidden=true;auto(i)}]])},500);
+setInterval(()=>{const i=S.pending;if(i!==undefined&&!W.own[i]){delete S.pending;return}if(i===undefined||battle||!menu.hidden){alarm.hidden=true;return}if(!alarm.hidden)return;const g=gar(i),empty=!(g.s+g.a);
+fill(alarm,`هجوم على ${TOWNS[i][0]}! العدو ${attack(i)} | ${empty?'بلا حامية، الأسوار فقط':`الحامية ${g.s} سيّافين و${g.a} رماة`}`,[['قُد الدفاع بنفسك',()=>{alarm.hidden=true;lead(i)},empty],[empty?'دع الأسوار تدافع':'دع الحامية تقاتل',()=>{alarm.hidden=true;auto(i)}]])},500);
 window.GAR.finish=finish;
 // قافلة مع كل موسم، وتأثير خفيف على سعر المحاصيل
 const FX={'الربيع':.95,'الصيف':1,'الخريف':.9,'الشتاء':1.15};let day=S.day,seas=season()[0],vt=0;

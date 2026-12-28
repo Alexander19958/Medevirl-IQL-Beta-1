@@ -28,3 +28,4 @@ button{background:#1c1d24;border-color:#3a3c46;border-radius:6px}button:hover:no
 #flash{position:fixed;inset:0;pointer-events:none;background:#ffe9b0;opacity:0;z-index:2;transition:opacity .12s}
 #chud{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:3;display:flex;gap:8px;pointer-events:none}#chud[hidden]{display:none}#chud b,#chud span{padding:4px 14px;border-radius:8px;background:#14151be6;border:1px solid #fff4}#chud b{color:#101116}
 #throne{position:absolute;left:12px;top:12px;max-width:min(560px,60%);direction:rtl;text-align:right;background:#14151be6;border:1px solid #E21B2D;border-radius:8px;padding:4px 10px;font-size:12px;pointer-events:none}
+#kingbtn{position:absolute;left:12px;top:48px;background:#B51225;direction:rtl}#kingbtn[hidden]{display:none}
