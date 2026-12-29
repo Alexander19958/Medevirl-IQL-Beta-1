@@ -4,7 +4,7 @@ if(S.wall>6){let back=0;for(let l=6;l<S.wall;l++)back+=l*100;S.gold+=back;S.wall
 const dwc=drawWalls;drawWalls=()=>{const w=S.wall;S.wall=Math.min(w,6);dwc();const h=.4+S.wall*.35;S.wall=w;
 for(const x of[-7,7])for(let z=-14.6;z<=-5.2;z+=.85)box(.65,.35,.42,0x8f8a7e,x,h+.17,z,walls);
 for(let x=-6.2;x<=6.3;x+=.85)box(.42,.35,.65,0x8f8a7e,x,h+.17,-15,walls);dress(walls)};drawWalls();
-const keep=new THREE.Group();scene.add(keep);
+const keep=new THREE.Group();scene.add(keep);window.KEEP=keep;
 box(3,2.8,2.6,0xb7b1a2,0,4.4,-12,keep);const r=cyl(0,2.5,1.8,0x5e2620,0,6.7,-12,keep,4);r.rotation.y=Math.PI/4;
 for(const x of[-.8,.8])box(.3,.55,.05,0x1c1712,x,4.6,-10.68,keep);
 for(const x of[-2,2]){box(.75,1.5,.04,0x6e1f18,x,2,-8.96,keep);box(.14,.9,.05,0xc9a45c,x,2.1,-8.93,keep);box(.5,.14,.05,0xc9a45c,x,2.25,-8.92,keep)}

@@ -10,7 +10,7 @@ const PLACES={'القلعة':[0,-6],'المزرعة':[0,6],'القرية':[-13,6
 function travel(x,z){goal.set(x,0,z);if(mode&&!battle){me.position.set(x,0,z);myFace=Math.atan2(-x,-z-2)}}
 {const d=document.createElement('div');d.id='travel';for(const[n,p]of Object.entries(PLACES))d.appendChild(btn(n,()=>travel(p[0],p[1])));
 const big=btn('تكبير الخريطة',()=>map.classList.toggle('big'));d.appendChild(big);view.appendChild(d)}
-map.onclick=e=>{const r=map.getBoundingClientRect();travel((e.clientX-r.left)/r.width*64-32,(e.clientY-r.top)/r.height*64-32)};
+map.onclick=e=>{const r=map.getBoundingClientRect();travel((e.clientX-r.left)/r.width*96-48,(e.clientY-r.top)/r.height*96-48)};
 addEventListener('keydown',e=>{if(!menu.hidden||battle)return;if(e.code==='KeyM')map.classList.toggle('big');if(!mode&&/^(Key[WASD]|Arrow)/.test(e.code)){e.preventDefault();keys[e.code]=true}});
 // منظور من فوق: WASD تحرك الكاميرا. وأثناء المشي سرعة أعلى
 const walk1=walk;walk=dt=>{const x=me.position.x,z=me.position.z;walk1(dt);me.position.x+=(me.position.x-x)*.6;me.position.z+=(me.position.z-z)*.6};
