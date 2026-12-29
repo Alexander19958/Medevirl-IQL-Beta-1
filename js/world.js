@@ -47,6 +47,6 @@ scene.add(g);return g}
 let guards=[];
 function drawArmy(){guards.forEach(g=>scene.remove(g));guards=[];const n=S.sword+S.archer;for(let i=0;i<Math.min(n,24);i++){const g=soldier(i<S.sword?0x2c3d55:0x3c4a30,i>=S.sword);g.position.set(7.4+(i%6)*.7,0,2.1+Math.floor(i/6)*.65);guards.push(g)}}
 
-const power=()=>S.sword*10+S.archer*14;
+const power=()=>S.sword*10+S.archer*14+(typeof elite==='function'?elite():0);
 const foe=()=>Math.round(25*Math.pow(1.45,S.level-1));
 function losses(f){S.sword=Math.floor(S.sword*(1-f));S.archer=Math.floor(S.archer*(1-f))}

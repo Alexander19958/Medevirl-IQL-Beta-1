@@ -28,7 +28,7 @@ const drag_=()=>pts.size>0&&moved>5;
 function draw(){const now=performance.now(),dt=Math.min((now-last)/1000,.1);last=now;const w=vc.clientWidth,h=vc.clientHeight;if(!w||!h)return;const dpr=Math.min(devicePixelRatio,2);if(vc.width!==Math.round(w*dpr)||vc.height!==Math.round(h*dpr)){vc.width=Math.round(w*dpr);vc.height=Math.round(h*dpr)}
 const kx=(held.KeyD||held.ArrowRight?1:0)-(held.KeyA||held.ArrowLeft?1:0),ky=(held.KeyS||held.ArrowDown?1:0)-(held.KeyW||held.ArrowUp?1:0);if(kx||ky){follow=false;tg.x+=kx*700*dt/tg.z;tg.y+=ky*700*dt/tg.z}
 if(follow&&dest){tg.x=W.x*WW;tg.y=W.y*WH}tg.z=cz(tg.z);bound(tg);const k=Math.min(1,dt*12);cam2.x+=(tg.x-cam2.x)*k;cam2.y+=(tg.y-cam2.y)*k;cam2.z+=(tg.z-cam2.z)*k;
-vx.setTransform(dpr,0,0,dpr,0,0);vx.fillStyle='#101116';vx.fillRect(0,0,w,h);vx.drawImage(wc,w/2-cam2.x*cam2.z,h/2-cam2.y*cam2.z,WW*cam2.z,WH*cam2.z);
+vx.setTransform(dpr,0,0,dpr,0,0);vx.fillStyle='#101116';vx.fillRect(0,0,w,h);vx.drawImage(wc,w/2-cam2.x*cam2.z,h/2-cam2.y*cam2.z,WW*cam2.z,WH*cam2.z);if(window.STORY)STORY.mark(vx,cam2,w,h);
 mx2.drawImage(wc,0,0,mm.width,mm.height);const s=mm.width/WW,dot=(x,y,r,c)=>{mx2.fillStyle=c;mx2.beginPath();mx2.arc(x*mm.width,y*mm.height,r,0,7);mx2.fill()};
 TOWNS.forEach(t=>{if(t[5]===undefined)dot(t[1],t[2],3.5,t[6]===undefined?'#fff':REALMS[t[6]][1])});dot(W.x,W.y,4.5,'#ffe08a');
 mx2.strokeStyle='#fff';mx2.lineWidth=2;mx2.strokeRect((cam2.x-w/2/cam2.z)*s,(cam2.y-h/2/cam2.z)*s,w/cam2.z*s,h/cam2.z*s);tooltip()}
