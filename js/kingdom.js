@@ -6,7 +6,7 @@ const J=S.jobs=Object.assign({clay:0,brick:0,fisher:0,gardener:0,butcher:0,chees
 const JOBS={clay:'عمال الطين (+3 طين)',brick:'صنّاع الطوب (2 طين+خشب ← 2 طوب)',fisher:'صيادو سمك (+3، وبالشتاء +1)',gardener:'بستانيون (+3 خضار و1 فاكهة، لا شتاءً)',butcher:'قصّابون (بقرة/خروف ← لحم وجلود)',cheese:'صنّاع الجبن (3 حليب ← 2 جبن)',weaver:'نسّاجون (2 صوف ← قماش)',armorer:'صنّاع الدروع (حديد+جلد ← درع)',breeder:'مربّو الخيول (طعام ← حصان)',lumber:'حطّابون (+4 خشب)',quarry:'حجّارون (+3 حجر)',miner:'عمال منجم (+2 خام و1 فحم)',miller:'طحّانون (3 قمح ← 3 دقيق)',baker:'خبّازون (2 دقيق ← 4 خبز)',smith:'حدادون (خام+فحم ← حديد ← أدوات وسلاح)',builder:'بنّاؤون (يسرّعون البناء)'};
 const NEED={armorer:'smith',breeder:'stable',miller:'mill',baker:'bakery',smith:'smith'};
 const cap=window.cap=()=>100+bl('store')*150,sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
-const lands=()=>Object.values(S.lands||{}),beds=()=>3+bl('house')*15+lands().filter(l=>l.lv>2).length*10,soldiers=()=>(S.caravans||[]).reduce((a,v)=>a+v.esc,0)+lands().reduce((a,l)=>a+l.w+l.g,0)+S.sword+S.archer+sum(S.units)+Object.values(W.gar||{}).reduce((a,g)=>a+g.s+g.a,0)+Object.values(S.eg||{}).reduce((a,o)=>a+sum(o),0);
+const lands=()=>Object.values(S.lands||{}),beds=()=>(window.townBeds?townBeds():0)+3+bl('house')*15+lands().filter(l=>l.lv>2).length*10,soldiers=()=>(S.caravans||[]).reduce((a,v)=>a+v.esc,0)+lands().reduce((a,l)=>a+l.w+l.g,0)+S.sword+S.archer+sum(S.units)+Object.values(W.gar||{}).reduce((a,g)=>a+g.s+g.a,0)+Object.values(S.eg||{}).reduce((a,o)=>a+sum(o),0);
 S.citizens??=Math.max(3,Math.min(beds(),soldiers()+S.farmers));S.happy??=70;S.tax??=1;S.ecoDay??=S.day;
 window.pop=()=>S.citizens;window.room=()=>Math.max(0,S.citizens-soldiers()-S.farmers-sum(J));
 const add=(o,k,n)=>{const have=o[k];o[k]=Math.max(have,Math.min(cap(),have+n))};
@@ -40,7 +40,7 @@ el2('h3',sh,'السكان');el2('p',sh,`المواطنون ${S.citizens} من ${
 el2('h3',sh,`المخازن (السعة ${cap()} لكل مورد)`);el2('p',sh,`خشب ${S.wood} | حجر ${S.stone} | طعام ${S.food} | قمح ${S.inv.wheat} | ذهب ${S.gold}`);
 for(const k in PRICE){const r=el2('div',sh,undefined,'erow'),p=Math.max(1,Math.round(PRICE[k]*(S.mkt[k]??1)));el2('span',r,`${NAMES[k]}: ${R[k]}${R[k]>=cap()?' (ممتلئ)':''}`);
 act(r,`بع 5 (+${p*3})`,()=>{R[k]-=5;S.gold+=p*3;S.mkt[k]=Math.max(.4,(S.mkt[k]??1)*.9)},R[k]<5);act(r,`اشترِ 5 (${p*5})`,()=>{S.gold-=p*5;R[k]+=5;S.mkt[k]=Math.min(2.5,(S.mkt[k]??1)*1.1)},S.gold<p*5||R[k]+5>cap())}
-el2('h3',sh,'الوظائف');for(const k in JOBS){const r=el2('div',sh,undefined,'erow'),lock=NEED[k]&&!bl(NEED[k]);el2('span',r,`${JOBS[k]}: ${J[k]}${lock?' — تحتاج '+BLD[NEED[k]][0]:''}`);act(r,'+',()=>J[k]++,lock||!room());act(r,'−',()=>J[k]--,!J[k])}
+el2('h3',sh,'الوظائف');act(sh,'تُدار من 🏘 البلدة',()=>{setTimeout(()=>{win.hidden=true;townMenu()})});
 el2('h3',sh,'الضرائب (دخل يومي لكل مواطن)');const r=el2('div',sh,undefined,'erow');['بلا ضريبة','معتدلة','مرتفعة'].forEach((t,i)=>act(r,(S.tax===i?'✓ ':'')+t,()=>S.tax=i));
 el2('p',sh,`الدخل اليومي ${S.citizens*S.tax} ذهب | استهلاك الطعام ${Math.ceil(S.citizens/(season()[0]==='الشتاء'?3:5))}`);win.hidden=false};
 const b=btn('📊 اقتصاد المملكة',show);b.id='ecobtn';$('dock').appendChild(b)}

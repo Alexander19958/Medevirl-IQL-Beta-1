@@ -18,5 +18,5 @@ function heroTabs(a){const mk=(t,fn,off)=>{const b=btn(t,fn);b.disabled=!!off;re
 if(tab==='hero'){a.push(line(`المستوى ${S.lv}، الخبرة ${S.xp} من ${S.lv*60}`));for(const[k,n]of[['w','السيف'],['a','الدرع']]){const c=(S.gear[k]+1)*120;a.push(mk(S.gear[k]<5?`طوّر ${n} ${S.gear[k]}/5 (${c})`:n+' بأقصى مستوى',()=>buy(c,()=>S.gear[k]++),S.gear[k]>=5))}}
 if(tab==='hero')a.push(mk(S.horse?'لديك حصان (H للركوب والنزول)':'اشترِ حصاناً (300)',()=>buy(300,()=>{S.horse=true;mounted=true}),S.horse));
 if(tab==='hero'){const t=S.tier||0,c=250*(t+1),b=btn(t<3?`رقِّ الجنود إلى ${['محاربين','محترفين','نخبة'][t]} (${c})`:'جنودك نخبة',()=>buy(c,()=>S.tier=t+1));b.disabled=t>=3;a.push(b)}
-if(tab==='build')for(const k in BLD){const[n,base,what]=BLD[k],l=bl(k),c=base*(l+1);a.push(mk(l<5?`${l?'طوّر':'ابنِ'} ${n} ${l}/5 (${c}): ${what} + ${20*(l+1)} خشب و${15*(l+1)} حجر${l>=2?` و${5*l} طوب`:''}`:n+' مكتمل',()=>startBuild(k,c,l),l>=5))}
+if(tab==='build')a.push(mk('🏘 افتح قائمة البلدة',()=>townMenu()))
 if(tab==='skills'){a.push(line('نقاط المهارة: '+S.sp));for(const[name,list]of TREE){const d=line(name+':');list.forEach((k,i)=>{const[t,max,req,need]=SK[k],locked=req&&rk(req)<need;if(i)d.append('←');d.append(mk(`${t} ${rk(k)}/${max}${locked?' 🔒 تحتاج '+SK[req][0]+' '+need:''}`,()=>{S.sp--;S.sk[k]=rk(k)+1;ui()},locked||!S.sp||rk(k)>=max))});a.push(d)}}}

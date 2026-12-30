@@ -21,5 +21,5 @@ const step5=step;step=dt=>{const B=battle;if(!B)return;step5(dt);if(battle!==B)r
 const ride5=ride;ride=dt=>{ride5(dt);if(steed.visible)solid(battle?battle.hero.g.position:me.position)};
 const travel5=travel;travel=(x,z)=>{travel5(x,z);if(mode&&!battle)solid(me.position)};
 const life5=life;life=(dt,t)=>{life5(dt,t);for(const g of folk.concat(beasts))if(solid(g.position))g.userData.to=null};
-(function loop(){const s=S.wall+JSON.stringify([S.b,(S.forts||[]).map(f=>[f.x,f.z,f.r,f.done,f.hp>0]),S.gateOpen]);if(s!==sig){sig=s;build()}if(!battle&&!mode)solid(me.position);requestAnimationFrame(loop)})();
+(function loop(){const s=S.wall+JSON.stringify([S.b,(S.forts||[]).map(f=>[f.x,f.z,f.r,f.done,f.hp>0]),S.gateOpen,(S.hamlet||[]).map(b=>[b.t,b.x,b.z])]);if(s!==sig){sig=s;build()}if(!battle&&!mode)solid(me.position);requestAnimationFrame(loop)})();
 window.PHYS={solid,count:()=>[rects.length,circles.length]}}
