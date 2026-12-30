@@ -1,0 +1,17 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;700;900&display=swap');
+:root{--red:#E21B2D;--dred:#B51225;--coal:#101116;--grey:#777A82;--light:#E2E3E5}
+body,button,input,.sheet{font-family:'Noto Kufi Arabic',sans-serif!important}
+button{background:linear-gradient(#1c1e26,var(--coal))!important;color:#fff!important;border:1px solid #777a8266!important;border-radius:6px!important;transition:border-color .15s}
+button:hover:enabled{border-color:var(--red)!important}button:disabled{opacity:.4}
+button.sel,button.on,#dockbtn,.confirm{background:linear-gradient(var(--red),var(--dred))!important;border-color:var(--red)!important}
+.sheet{background:#101116f7!important;border:0!important;border-top:4px solid var(--red)!important;border-radius:10px!important;box-shadow:0 20px 60px #000c;padding:16px!important;color:var(--light)}
+.sheet h2,.sheet h3{color:#fff;font-weight:900;border-bottom:1px solid #e21b2d55;padding-bottom:6px}
+.erow{background:#ffffff08;border-radius:6px;padding:4px 8px}
+#panel{background:linear-gradient(#101116e6,#101116)!important;border-top:3px solid var(--red)!important}
+#quest,#guide{background:#101116d9!important;border:0!important;border-right:4px solid var(--red)!important;border-radius:6px!important;font-size:12px}
+#map{border:3px solid var(--coal)!important;box-shadow:0 0 0 2px var(--red)}
+#dockbtn{position:absolute;left:10px;z-index:3;padding:9px 18px;font-weight:900}
+#dock{display:none!important;background:#101116f2;padding:10px;border-radius:10px;border-top:3px solid var(--red)}
+#dock.open{display:grid!important}.battle #dockbtn{display:none}
+#ghostbar{position:fixed;left:50%;transform:translateX(-50%);top:150px;z-index:6;display:flex;gap:8px;background:#101116ee;padding:8px;border-radius:8px}#ghostbar[hidden]{display:none}
+#menu img.brand{width:min(260px,60vw);display:block;margin:0 auto 8px}
