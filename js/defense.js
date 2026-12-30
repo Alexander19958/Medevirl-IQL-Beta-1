@@ -67,7 +67,7 @@ marks.forEach((d,i)=>{const s=S.plan.s[i];d.hidden=!!battle||!world.hidden||s===
 const dock=el2('div',view);dock.id='dock';for(const id of['vbtn','wbtn','mbtn','fbtn','ubtn','sbtn','logbtn','kbtn','nbtn']){const x=$(id);if(x)dock.appendChild(x)}
 const side=el2('div',view);side.id='rside';for(const x of[$('quest'),$('guide')])if(x)side.appendChild(x);
 const folkShow=()=>folk.forEach((g,i)=>g.visible=i<pop());folkShow();setInterval(folkShow,1000);
-menu.appendChild(el2('p',menu,'','الإصدار 4.2.0'))}
+menu.appendChild(el2('p',menu,'','الإصدار 4.4.0'))}
 // القوائم تبقى فوق اللوحة السفلية مهما كان ارتفاعها
 setInterval(()=>{const d=$('dock'),p=$('panel');if(!d||!p)return;const h=p.offsetHeight?innerHeight-p.getBoundingClientRect().top:0;$('dbar').style.bottom=h+8+'px';d.style.bottom=h+58+'px';const free=innerHeight-h-270,n=d.querySelectorAll('button:not([hidden])').length,c=Math.min(5,Math.max(2,Math.ceil(n/Math.max(1,Math.floor(free/40)))));d.style.gridTemplateColumns=`repeat(${c},${c>3?100:126}px)`},250);
 setInterval(()=>{if(!battle)return;const t=$('ftool');if(t)t.hidden=true;$('dbar').style.bottom='72px'},100);
