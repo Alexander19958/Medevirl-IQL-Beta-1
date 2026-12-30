@@ -1,12 +1,12 @@
 // المرحلة 1: السكان والوظائف وسلاسل الإنتاج والمخازن والضرائب
 {Object.assign(BLD,{store:['المخزن',140,'سعة التخزين',13,12],bakery:['المخبز',130,'إنتاج الخبز',-6,17]});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}},el2=(t,p,x,c)=>{const e=document.createElement(t);if(x!==undefined)e.textContent=x;if(c)e.className=c;p.appendChild(e);return e};
-const R=S.res=Object.assign({ore:0,coal:0,iron:0,flour:0,bread:0,tools:0,weapons:0},S.res);
-const J=S.jobs=Object.assign({lumber:0,quarry:0,miner:0,miller:0,baker:0,smith:0},S.jobs);
-const JOBS={lumber:'حطّابون (+4 خشب)',quarry:'حجّارون (+3 حجر)',miner:'عمال منجم (+2 خام و1 فحم)',miller:'طحّانون (3 قمح ← 3 دقيق)',baker:'خبّازون (2 دقيق ← 4 خبز)',smith:'حدادون (خام+فحم ← حديد ← أدوات وسلاح)'};
-const NEED={miller:'mill',baker:'bakery',smith:'smith'};
+const R=S.res=Object.assign({clay:0,bricks:0,fish:0,meat:0,cheese:0,veg:0,fruit:0,leather:0,cloth:0,armor:0,horses:0,ore:0,coal:0,iron:0,flour:0,bread:0,tools:0,weapons:0},S.res);
+const J=S.jobs=Object.assign({clay:0,brick:0,fisher:0,gardener:0,butcher:0,cheese:0,weaver:0,armorer:0,breeder:0,lumber:0,quarry:0,miner:0,miller:0,baker:0,smith:0},S.jobs);
+const JOBS={clay:'عمال الطين (+3 طين)',brick:'صنّاع الطوب (2 طين+خشب ← 2 طوب)',fisher:'صيادو سمك (+3، وبالشتاء +1)',gardener:'بستانيون (+3 خضار و1 فاكهة، لا شتاءً)',butcher:'قصّابون (بقرة/خروف ← لحم وجلود)',cheese:'صنّاع الجبن (3 حليب ← 2 جبن)',weaver:'نسّاجون (2 صوف ← قماش)',armorer:'صنّاع الدروع (حديد+جلد ← درع)',breeder:'مربّو الخيول (طعام ← حصان)',lumber:'حطّابون (+4 خشب)',quarry:'حجّارون (+3 حجر)',miner:'عمال منجم (+2 خام و1 فحم)',miller:'طحّانون (3 قمح ← 3 دقيق)',baker:'خبّازون (2 دقيق ← 4 خبز)',smith:'حدادون (خام+فحم ← حديد ← أدوات وسلاح)',builder:'بنّاؤون (يسرّعون البناء)'};
+const NEED={armorer:'smith',breeder:'stable',miller:'mill',baker:'bakery',smith:'smith'};
 const cap=window.cap=()=>100+bl('store')*150,sum=o=>Object.values(o||{}).reduce((a,b)=>a+b,0);
-const beds=()=>3+bl('house')*15,soldiers=()=>S.sword+S.archer+sum(S.units)+Object.values(W.gar||{}).reduce((a,g)=>a+g.s+g.a,0)+Object.values(S.eg||{}).reduce((a,o)=>a+sum(o),0);
+const lands=()=>Object.values(S.lands||{}),beds=()=>3+bl('house')*15+lands().filter(l=>l.lv>2).length*10,soldiers=()=>(S.caravans||[]).reduce((a,v)=>a+v.esc,0)+lands().reduce((a,l)=>a+l.w+l.g,0)+S.sword+S.archer+sum(S.units)+Object.values(W.gar||{}).reduce((a,g)=>a+g.s+g.a,0)+Object.values(S.eg||{}).reduce((a,o)=>a+sum(o),0);
 S.citizens??=Math.max(3,Math.min(beds(),soldiers()+S.farmers));S.happy??=70;S.tax??=1;S.ecoDay??=S.day;
 window.pop=()=>S.citizens;window.room=()=>Math.max(0,S.citizens-soldiers()-S.farmers-sum(J));
 const add=(o,k,n)=>{const have=o[k];o[k]=Math.max(have,Math.min(cap(),have+n))};
@@ -19,7 +19,7 @@ if(bl('mill')){const n=Math.min(w('miller')*3,S.inv.wheat,cap()-R.flour);S.inv.w
 if(bl('bakery')){const n=Math.min(w('baker'),Math.floor(R.flour/2),Math.floor((cap()-R.bread)/4));R.flour-=n*2;R.bread+=n*4}
 if(bl('smith')){for(let i=0;i<w('smith');i++){if(R.ore>=2&&R.coal>=1&&R.iron<cap()){R.ore-=2;R.coal--;R.iron++}if(R.iron>=2){const k=R.tools<=R.weapons?'tools':'weapons';if(R[k]<cap()){R.iron-=2;R[k]++}}}}
 if(R.tools>0&&S.day%3===0)R.tools--;
-const winter=season()[0]==='الشتاء',need=Math.ceil(S.citizens/(winter?3:5));let n=need;for(const[o,k]of[[R,'bread'],[S,'food']]){const t=Math.min(o[k],n);o[k]-=t;n-=t}
+const winter=season()[0]==='الشتاء',need=Math.ceil(S.citizens/(winter?3:5));let n=need;for(const[o,k]of[[R,'bread'],[R,'fish'],[R,'meat'],[R,'cheese'],[R,'veg'],[R,'fruit'],[S,'food']]){const t=Math.min(o[k],n);o[k]-=t;n-=t}
 let d=[4,0,-7][S.tax]+(bl('chapel')?1:0)+(R.bread>0?2:0)+(S.citizens>beds()?-5:0);
 if(n){d-=12;rep.push('مجاعة! خزّن الطعام أو شغّل المخبز');S.citizens=Math.max(3,S.citizens-1);if(winter&&S.sword>0){S.sword--;drawArmy()}}else d+=2;
 S.happy=Math.max(0,Math.min(100,S.happy+d));
@@ -31,8 +31,8 @@ setInterval(()=>{if(S.day===S.ecoDay||battle||!menu.hidden)return;S.ecoDay=S.day
 const f0=fight;fight=(a,b)=>{const had=battle;f0(a,b);if(had||!battle)return;const L=battle.units.filter(u=>!u.side&&u!==battle.hero);if(!L.length)return;const k=1+.25*Math.min(1,R.weapons/L.length);L.forEach(u=>u.d&&(u.d*=k))};
 const db=drawBuildings;drawBuildings=()=>{db();if(bl('store'))cottage(built,13,12,1.57);if(bl('bakery'))cottage(built,-6,17,0)};drawBuildings();
 // لوحة الاقتصاد
-const PRICE={ore:4,coal:5,iron:12,flour:3,bread:4,tools:30,weapons:40};S.mkt??={};
-const NAMES={ore:'خام الحديد',coal:'الفحم',iron:'الحديد',flour:'الدقيق',bread:'الخبز',tools:'الأدوات',weapons:'الأسلحة'};
+const PRICE={clay:2,bricks:5,fish:3,meat:6,cheese:7,veg:3,fruit:4,leather:8,cloth:9,armor:45,horses:60,ore:4,coal:5,iron:12,flour:3,bread:4,tools:30,weapons:40};S.mkt??={};
+const NAMES={clay:'الطين',bricks:'الطوب',fish:'الأسماك',meat:'اللحوم',cheese:'الجبن',veg:'الخضروات',fruit:'الفواكه',leather:'الجلود',cloth:'الأقمشة',armor:'الدروع',horses:'الخيول',ore:'خام الحديد',coal:'الفحم',iron:'الحديد',flour:'الدقيق',bread:'الخبز',tools:'الأدوات',weapons:'الأسلحة'};
 const win=el2('div',document.body);win.id='ew';win.hidden=true;const sh=el2('div',win,undefined,'sheet');
 const show=()=>{sh.replaceChildren();const act=(p,t,f,off)=>{const x=btn(t,()=>{f();save();hud();ui();show()});x.disabled=!!off;p.appendChild(x)};
 act(sh,'إغلاق',()=>setTimeout(()=>win.hidden=true));

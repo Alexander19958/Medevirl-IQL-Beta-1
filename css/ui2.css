@@ -51,3 +51,9 @@ button{background:linear-gradient(#3a3026,#1d1813);border:1px solid #7a6440;box-
 #ew .sheet{width:min(100%,560px);max-height:85vh;overflow-y:auto}
 .erow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:4px 0}
 .erow span{flex:1 1 200px;text-align:right}
+
+#bw{position:fixed;inset:0;z-index:7;background:#000b;display:grid;place-items:center;padding:12px;text-align:center}#bw[hidden]{display:none}#bw .sheet{width:min(100%,520px);max-height:85vh;overflow-y:auto}
+
+#lw{position:fixed;inset:0;z-index:7;background:#000b;display:grid;place-items:center;padding:12px;text-align:center}#lw[hidden]{display:none}#lw .sheet{width:min(100%,620px);max-height:85vh;overflow-y:auto}
+
+#cw{position:fixed;inset:0;z-index:7;background:#000b;display:grid;place-items:center;padding:12px;text-align:center}#cw[hidden]{display:none}#cw .sheet{width:min(100%,620px);max-height:85vh;overflow-y:auto}
