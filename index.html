@@ -6,65 +6,66 @@
 <title>فارس المملكة</title>
 <meta name="claude:search" content="لعبة ثلاثية الأبعاد من العصور الوسطى بالعربي. اللاعب يزرع المحاصيل ويبيعها في السوق ويجنّد جيشاً ويغزو معسكرات الأعداء ويدافع عن قلعته.">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=2.6.0">
+<link rel="stylesheet" href="css/style.css?v=2.7.0">
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/ui2.css?v=2.6.0">
-<link rel="stylesheet" href="css/farm.css?v=2.6.0">
-<link rel="stylesheet" href="css/net.css?v=2.6.0">
+<link rel="stylesheet" href="css/ui2.css?v=2.7.0">
+<link rel="stylesheet" href="css/farm.css?v=2.7.0">
+<link rel="stylesheet" href="css/net.css?v=2.7.0">
 <link rel="icon" href="assets/favicon.png">
 <link rel="apple-touch-icon" href="assets/icon.png">
 <meta property="og:title" content="فارس المملكة | Knight of the Kingdom">
 <meta property="og:image" content="https://alexander19958.github.io/Medevirl-IQL-Beta-1/assets/share.jpg">
-<link rel="stylesheet" href="css/brand.css?v=2.6.0">
+<link rel="stylesheet" href="css/brand.css?v=2.7.0">
 </head>
 <body>
 <div id="top"></div>
 <div id="view"><div id="msg">اضغط على حقل بني لتزرعه. اسحب لتدوير الكاميرا.</div><div id="world" hidden><canvas id="wc" aria-label="خريطة الحملة، اضغط للسفر"></canvas><div id="town"></div></div><div id="menu"><h1>فارس المملكة</h1><p>ازرع وبع، ابنِ مملكتك، جنّد جيشك، ثم احتل القلاع الثلاث لتصير الملك.</p><p>WASD للحركة، المسافة للضرب، F لتبديل أوامر الجيش (هجوم، اتباع، ثبات)، H للحصان، B للصد (اضغط باستمرار)، Q لتبديل السيف والقوس، 1 و 2 و 3 للمهارات، V للمنظور، Esc للقائمة.</p><button id="play">العب</button><button id="diff"></button><button id="mute"></button><button id="exp">نسخ الحفظ</button><button id="imp">استرجاع حفظ</button><textarea id="code" rows="3" dir="ltr" aria-label="نص الحفظ" placeholder="نص الحفظ" style="width:min(90%,420px)"></textarea><button id="reset">لعبة جديدة</button></div><button id="mbtn">القائمة</button><button id="wbtn">خريطة الحملة</button><button id="vbtn">المنظور: من فوق</button><div id="pad" hidden dir="ltr"><button data-k="KeyA">⟲</button><button data-k="KeyW">▲</button><button data-k="KeyS">▼</button><button data-k="KeyD">⟳</button><button data-k="Space">⚔ اضرب</button><button data-k="KeyF">📯 أمر</button><button data-k="KeyH">الحصان</button><button data-k="KeyB">🛡 صد</button><button data-k="KeyQ">سيف/قوس</button><button data-k="Digit1" hidden></button><button data-k="Digit2" hidden></button><button data-k="Digit3" hidden></button></div><canvas id="map" width="130" height="130" aria-label="خريطة المملكة، اضغط للانتقال"></canvas></div>
 <div id="panel"><div class="row" id="tabs"></div><div class="row" id="acts"></div></div>
 <script src="lib/three.min.js"></script>
-<script src="js/data.js?v=2.6.0"></script>
-<script src="js/world.js?v=2.6.0"></script>
-<script src="js/battle.js?v=2.6.0"></script>
-<script src="js/economy.js?v=2.6.0"></script>
-<script src="js/village.js?v=2.6.0"></script>
-<script src="js/camera.js?v=2.6.0"></script>
-<script src="js/skills.js?v=2.6.0"></script>
-<script src="js/campaign.js?v=2.6.0"></script>
-<script src="js/extras.js?v=2.6.0"></script>
-<script src="js/main.js?v=2.6.0"></script>
-<script src="js/polish.js?v=2.6.0"></script>
+<script src="js/data.js?v=2.7.0"></script>
+<script src="js/world.js?v=2.7.0"></script>
+<script src="js/battle.js?v=2.7.0"></script>
+<script src="js/economy.js?v=2.7.0"></script>
+<script src="js/village.js?v=2.7.0"></script>
+<script src="js/camera.js?v=2.7.0"></script>
+<script src="js/skills.js?v=2.7.0"></script>
+<script src="js/campaign.js?v=2.7.0"></script>
+<script src="js/extras.js?v=2.7.0"></script>
+<script src="js/main.js?v=2.7.0"></script>
+<script src="js/polish.js?v=2.7.0"></script>
 <script src="lib/GLTFLoader.js"></script>
 <script src="lib/horse-model.js"></script>
-<script src="js/travel.js?v=2.6.0"></script>
-<script src="js/hero.js?v=2.6.0"></script>
-<script src="js/ui2.js?v=2.6.0"></script>
-<script src="js/farm.js?v=2.6.0"></script>
-<script src="js/nature.js?v=2.6.0"></script>
-<script src="js/castle.js?v=2.6.0"></script>
-<script src="js/layout.js?v=2.6.0"></script>
-<script src="js/mapart.js?v=2.6.0"></script>
+<script src="js/travel.js?v=2.7.0"></script>
+<script src="js/hero.js?v=2.7.0"></script>
+<script src="js/ui2.js?v=2.7.0"></script>
+<script src="js/farm.js?v=2.7.0"></script>
+<script src="js/nature.js?v=2.7.0"></script>
+<script src="js/castle.js?v=2.7.0"></script>
+<script src="js/layout.js?v=2.7.0"></script>
+<script src="js/mapart.js?v=2.7.0"></script>
 <script src="lib/peerjs.min.js"></script>
-<script src="js/sound.js?v=2.6.0"></script>
-<script src="js/anim.js?v=2.6.0"></script>
-<script src="js/towns.js?v=2.6.0"></script>
-<script src="js/empire.js?v=2.6.0"></script>
-<script src="js/realm.js?v=2.6.0"></script>
-<script src="js/mapctl.js?v=2.6.0"></script>
-<script src="js/bigworld.js?v=2.6.0"></script>
-<script src="js/guide.js?v=2.6.0"></script>
-<script src="js/models.js?v=2.6.0"></script>
-<script src="js/motion.js?v=2.6.0"></script>
-<script src="js/garrison.js?v=2.6.0"></script>
-<script src="js/king.js?v=2.6.0"></script>
-<script src="js/castlewar.js?v=2.6.0"></script>
-<script src="js/gfx.js?v=2.6.0"></script>
-<script src="js/elite.js?v=2.6.0"></script>
-<script src="js/story.js?v=2.6.0"></script>
-<script src="js/world2.js?v=2.6.0"></script>
-<script src="js/physics.js?v=2.6.0"></script>
-<script src="js/brand.js?v=2.6.0"></script>
-<script src="js/net.js?v=2.6.0"></script>
-<script src="js/log.js?v=2.6.0"></script>
-<script src="js/defense.js?v=2.6.0"></script>
+<script src="js/sound.js?v=2.7.0"></script>
+<script src="js/anim.js?v=2.7.0"></script>
+<script src="js/towns.js?v=2.7.0"></script>
+<script src="js/empire.js?v=2.7.0"></script>
+<script src="js/realm.js?v=2.7.0"></script>
+<script src="js/mapctl.js?v=2.7.0"></script>
+<script src="js/bigworld.js?v=2.7.0"></script>
+<script src="js/guide.js?v=2.7.0"></script>
+<script src="js/models.js?v=2.7.0"></script>
+<script src="js/motion.js?v=2.7.0"></script>
+<script src="js/garrison.js?v=2.7.0"></script>
+<script src="js/king.js?v=2.7.0"></script>
+<script src="js/castlewar.js?v=2.7.0"></script>
+<script src="js/gfx.js?v=2.7.0"></script>
+<script src="js/elite.js?v=2.7.0"></script>
+<script src="js/story.js?v=2.7.0"></script>
+<script src="js/world2.js?v=2.7.0"></script>
+<script src="js/physics.js?v=2.7.0"></script>
+<script src="js/brand.js?v=2.7.0"></script>
+<script src="js/net.js?v=2.7.0"></script>
+<script src="js/log.js?v=2.7.0"></script>
+<script src="js/defense.js?v=2.7.0"></script>
+<script src="js/kingdom.js?v=2.7.0"></script>
 </body>
 </html>

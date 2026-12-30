@@ -46,3 +46,8 @@ button{background:linear-gradient(#3a3026,#1d1813);border:1px solid #7a6440;box-
 #grpbtn{position:static;transform:none}
 .raidmark{position:absolute;transform:translate(-50%,-50%);background:#b3261eee;color:#fff;border:2px solid #fff;border-radius:16px;padding:4px 10px;font-size:13px;white-space:nowrap;pointer-events:none;z-index:2}
 @media(max-width:700px){#rside{width:150px;top:96px;max-height:30%;font-size:11px}#dock{grid-template-columns:repeat(3,96px)!important;gap:4px}#dock>button{font-size:10px;height:30px}#map{width:90px;height:90px}}
+#ew{position:fixed;inset:0;z-index:7;background:#000b;display:grid;place-items:center;padding:12px;text-align:center}
+#ew[hidden]{display:none}
+#ew .sheet{width:min(100%,560px);max-height:85vh;overflow-y:auto}
+.erow{display:flex;gap:6px;align-items:center;justify-content:center;flex-wrap:wrap;margin:4px 0}
+.erow span{flex:1 1 200px;text-align:right}

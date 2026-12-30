@@ -8,9 +8,9 @@ window.room=()=>Math.max(0,pop()-army()-Object.values(S.units||{}).reduce((a,b)=
 window.canRecruit=n=>room()>=n||(say('لا يوجد مواطنون كافون: ابنِ دور السكن'),false);
 // لوحة إدارة المملكة
 const win=el2('div',document.body);win.id='kw';win.hidden=true;const sh=el2('div',win,'sheet');
-const show=()=>{sh.replaceChildren();el2('h2',sh,'','إدارة المملكة');el2('p',sh,'',`المواطنون المتاحون ${room()} من ${pop()} | خشب ${S.wood} | حجر ${S.stone} | طعام ${S.food} | استهلاك الشتاء ${need()} يومياً`);
+const show=()=>{sh.replaceChildren();el2('h2',sh,'','إدارة المملكة');el2('p',sh,'',`المواطنون المتاحون ${room()} من ${pop()} | خشب ${S.wood} | حجر ${S.stone} | طعام ${S.food} | السعة ${cap()}`);
 const b=(t,f,off)=>{const x=btn(t,()=>{f();save();hud();ui();show()});x.disabled=!!off;sh.appendChild(x)};
-b('اشترِ 20 خشب (30)',()=>{S.gold-=30;S.wood+=20},S.gold<30);b('اشترِ 20 حجر (40)',()=>{S.gold-=40;S.stone+=20},S.gold<40);
+b('اشترِ 20 خشب (30)',()=>{S.gold-=30;S.wood+=20},S.gold<30||S.wood>=cap());b('اشترِ 20 حجر (40)',()=>{S.gold-=40;S.stone+=20},S.gold<40||S.stone>=cap());
 b('خزّن المحاصيل والمنتجات طعاماً',()=>{for(const[k,v]of[['wheat',3],['carrot',4],['egg',2],['milk',5]]){S.food+=S.inv[k]*v;S.inv[k]=0}});
 b('جنّد 5 سيّافين (200)',()=>{if(!canRecruit(5))return;S.gold-=200;S.sword+=5;drawArmy()},S.gold<200);b('جنّد 5 رماة (300)',()=>{if(!canRecruit(5))return;S.gold-=300;S.archer+=5;drawArmy()},S.gold<300);
 sh.appendChild(btn('🧱 ابنِ سوراً (20 حجر و10 خشب)',()=>place('wall')));sh.appendChild(btn('🏹 ابنِ برجاً (40 حجر و30 خشب)',()=>place('tower')));sh.appendChild(btn('🛤 ابنِ طريقاً (5 حجر)',()=>place('road')));sh.appendChild(btn('✖ أزل دفاعاً',()=>place('del')));sh.appendChild(btn('إغلاق',()=>win.hidden=true));win.hidden=false};
@@ -28,9 +28,8 @@ if(mode2==='del'){const i=S.forts.findIndex(f=>Math.hypot(f.x-p.x,f.z-p.z)<2);if
 const need=()=>2+Math.ceil(army()/5);
 const card=el2('div',document.body);card.id='dis';card.hidden=true;let pending=null;
 const disaster=(text,label,pay,lose)=>{pending=lose;card.replaceChildren();el2('p',card,'',text);card.appendChild(btn(label,()=>{if(pay()){pending=null;card.hidden=true;hud()}}));card.appendChild(btn('تجاهل',()=>{card.hidden=true;lose();pending=null;hud()}));card.hidden=false;say(text)};
-let day=S.day;setInterval(()=>{if(!menu.hidden||battle||S.day===day)return;day=S.day;S.wood+=4+S.farmers;S.stone+=3;
-if(season()[0]==='الشتاء'){const n=need();if(S.food>=n)S.food-=n;else{S.food=0;S.sword=Math.max(0,S.sword-2);const k=Object.keys(S.animals).find(k=>S.animals[k]>0);if(k)S.animals[k]--;drawArmy();say('مجاعة الشتاء! خسرت جنوداً ومواشي. خزّن الطعام')}}
-else if(season()[0]==='الخريف')say('الشتاء قادم: خزّن الطعام من «إدارة المملكة»');
+let day=S.day;setInterval(()=>{if(!menu.hidden||battle||S.day===day)return;day=S.day;
+if(season()[0]==='الخريف')say('الشتاء قادم: خزّن الطعام');
 if(pending){card.hidden=true;pending();pending=null}
 if(Math.random()<.08){const built2=Object.keys(S.b).filter(k=>S.b[k]>0);if(Math.random()<.5&&built2.length){const k=built2[Math.floor(Math.random()*built2.length)];disaster(`🔥 حريق في ${BLD[k][0]}!`,'أطفئه (30 خشب)',()=>mats(30,0),()=>{S.b[k]--;drawBuildings()})}
 else disaster('☠ وباء ينتشر بين الجنود!','اشترِ الدواء (150)',()=>{if(S.gold<150){say('الذهب لا يكفي');return false}S.gold-=150;return true},()=>{const f=bl('chapel')?.15:.3;losses(f);drawArmy()})}},1000);
@@ -61,8 +60,8 @@ marks.forEach((d,i)=>{const s=S.plan.s[i];d.hidden=!!battle||!world.hidden||s===
 // القائمتان الجانبيتان: كل زر بمكانه بلا تداخل
 const dock=el2('div',view);dock.id='dock';for(const id of['vbtn','wbtn','mbtn','fbtn','ubtn','sbtn','logbtn','kbtn','nbtn']){const x=$(id);if(x)dock.appendChild(x)}
 const side=el2('div',view);side.id='rside';for(const x of[$('quest'),$('guide')])if(x)side.appendChild(x);
-const folkShow=()=>folk.forEach((g,i)=>g.visible=i<3+bl('house')*3);folkShow();setInterval(folkShow,1000);
-menu.appendChild(el2('p',menu,'','الإصدار 2.6.0'))}
+const folkShow=()=>folk.forEach((g,i)=>g.visible=i<pop());folkShow();setInterval(folkShow,1000);
+menu.appendChild(el2('p',menu,'','الإصدار 2.7.0'))}
 // القوائم تبقى فوق اللوحة السفلية مهما كان ارتفاعها
 setInterval(()=>{const d=$('dock'),p=$('panel');if(!d||!p)return;const h=p.offsetHeight?innerHeight-p.getBoundingClientRect().top:0;$('dbar').style.bottom=h+8+'px';d.style.bottom=h+8+'px';const free=innerHeight-h-220,n=d.querySelectorAll('button:not([hidden])').length,c=Math.min(5,Math.max(2,Math.ceil(n/Math.max(1,Math.floor(free/40)))));d.style.gridTemplateColumns=`repeat(${c},${c>3?100:126}px)`},250);
 setInterval(()=>{if(!battle)return;const t=$('ftool');if(t)t.hidden=true;$('dbar').style.bottom='72px'},100);
