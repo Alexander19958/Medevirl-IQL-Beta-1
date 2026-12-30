@@ -2,7 +2,6 @@
 {const dock=$('dock'),tg=btn('☰ المملكة',()=>dock.classList.toggle('open'));tg.id='dockbtn';view.appendChild(tg);
 dock.addEventListener('click',e=>{if(e.target.closest('button'))dock.classList.remove('open')});
 setInterval(()=>{const p=$('panel'),h=p.offsetHeight?innerHeight-p.getBoundingClientRect().top:0;tg.style.bottom=h+8+'px';dock.style.bottom=h+56+'px';tg.style.visibility=menu.hidden?'':'hidden'},200);
-const img=document.createElement('img');img.src='assets/logo.webp';img.className='brand';img.alt='فارس المملكة';(menu.querySelector('h1')||menu.firstElementChild).before(img);
 // ناقلو الموارد: من البيت إلى العمل، ثم بالحمولة إلى المخزن
 const P=new THREE.Group();scene.add(P);let list=[],key='';
 const LOAD={lumber:0x7a5230,quarry:0xb5b1a6,miner:0x8a4a30,charcoal:0x222222,fisher:0x6fa8c8,hunter:0x9a3a2a,farm:0xd9b23c,orchard:0x8a2a4a,miller:0xf2eee0,baker:0xc98a4a,clay:0xa0603a};

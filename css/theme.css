@@ -15,3 +15,7 @@ button.sel,button.on,#dockbtn,.confirm{background:linear-gradient(var(--red),var
 #dock.open{display:grid!important}.battle #dockbtn{display:none}
 #ghostbar{position:fixed;left:50%;transform:translateX(-50%);top:150px;z-index:6;display:flex;gap:8px;background:#101116ee;padding:8px;border-radius:8px}#ghostbar[hidden]{display:none}
 #menu img.brand{width:min(260px,60vw);display:block;margin:0 auto 8px}
+#menu{overflow-y:auto;justify-content:safe center;padding-block:16px}
+#menu img.logo{width:auto;max-height:26vh;flex-shrink:0}
+#dockbtn{z-index:3}#dock{max-height:calc(100vh - 260px);overflow-y:auto}
+#menu img{max-width:100%}#menu img[src*='icon.png']{width:auto!important;height:auto!important;max-height:26vh;flex-shrink:0}
