@@ -20,9 +20,7 @@ if(!o){const slot=freeSlot();if(slot<0)continue;const c=castleFor(d.n),[x,z]=SLO
 for(const[id,o]of others)if(!seen.has(id)){scene.remove(o.c);scene.remove(o.g);others.delete(id);say(o.d.n+' غادر العالم')}}
 function send(to,m){if(!on)return;if(isHost){const c=clients.get(to);if(c&&c.conn.open)c.conn.send({t:'msg',from:myId,m})}else if(hostConn&&hostConn.open)hostConn.send({t:'to',to,m})}
 function got(from,m){const o=others.get(from);if(!o||!m)return;
-if(m.k==='raid'){if(Date.now()-lastRaid<120000)return;lastRaid=Date.now();const v=Math.min(500,Math.floor(S.gold*.1));S.gold-=v;say(o.d.n+' غزا قلعتك ونهب '+v+' ذهب');snd('horn');send(from,{k:'loot',v})}
-else if(m.k==='loot'){const v=num(m.v,0,500);S.gold+=v;say('غنيمتك من قلعة '+o.d.n+': '+v+' ذهب')}
-else if(m.k==='hit'&&pvp&&!battle&&Math.hypot(o.d.x-me.position.x,o.d.z-me.position.z)<3.2){hp-=keys.KeyB?3:15;snd(keys.KeyB?'block':'hit');say('صحتك: '+Math.max(0,hp));if(hp<=0){hp=100;travel(0,6);send(from,{k:'ko'});say('هزمك '+o.d.n)}}
+if(m.k==='hit'&&pvp&&!battle&&Math.hypot(o.d.x-me.position.x,o.d.z-me.position.z)<3.2){hp-=keys.KeyB?3:15;snd(keys.KeyB?'block':'hit');say('صحتك: '+Math.max(0,hp));if(hp<=0){hp=100;travel(0,6);send(from,{k:'ko'});say('هزمك '+o.d.n)}}
 else if(m.k==='gift'){const v=num(m.v,0,100);S.gold+=v;say('وصلتك هدية '+v+' ذهب من '+o.d.n)}
 else if((m.k==='craid'||m.k==='cres')&&window.CASTLEWAR)CASTLEWAR.got(from,m,o);
 else if(m.k==='ko')say('هزمت '+o.d.n+'!')}
@@ -40,7 +38,7 @@ peer.on('error',e=>{if(e.type==='peer-unavailable')rejoin()})}
 setInterval(()=>{if(!on)return;if(!isHost&&Date.now()-heard>16000)return rejoin();if(isHost){for(const[id,c]of clients)if(c.at&&Date.now()-c.at>15000){c.conn.close();clients.delete(id)}
 const all=[{id:myId,d:mine()},...[...clients].filter(([,c])=>c.d).map(([id,c])=>({id,d:c.d}))];for(const c of clients.values())if(c.conn.open)c.conn.send({t:'all',list:all});update(all)}else if(hostConn&&hostConn.open)hostConn.send({t:'me',d:mine()})},150);
 function raid(id){const o=others.get(id);if(!o||battle)return;if(!power())return info('جنّد جنوداً قبل الغزو');panel.hidden=true;fight(false,Math.max(30,Math.round(o.d.p*.6)+o.d.w*10));if(battle)battle.done=won=>{if(won)send(id,{k:'raid'})}}
-function list(){const el2=$('nlist');el2.replaceChildren();for(const[id,o]of others){const d=document.createElement('p');d.textContent=`${o.d.n} | المستوى ${o.d.l} | القوة ${o.d.p} | ${garText(o.d)}`;el2.append(d,btn('زيارة قلعته',()=>{panel.hidden=true;if(!mode)setMode();travel(SLOTS[o.slot][0],SLOTS[o.slot][1]+4)}),btn('اغزُ قلعته',()=>raid(id)));if(window.CASTLEWAR)CASTLEWAR.buttons(el2,id,o)}if(on&&!others.size)el2.textContent='ماكو لاعبين غيرك حالياً.'}
+function list(){const el2=$('nlist');el2.replaceChildren();for(const[id,o]of others){const d=document.createElement('p');d.textContent=`${o.d.n} | المستوى ${o.d.l} | القوة ${o.d.p} | ${garText(o.d)}`;el2.append(d,btn('زيارة قلعته',()=>{panel.hidden=true;if(!mode)setMode();travel(SLOTS[o.slot][0],SLOTS[o.slot][1]+4)}));if(window.CASTLEWAR)CASTLEWAR.buttons(el2,id,o)}if(on&&!others.size)el2.textContent='ماكو لاعبين غيرك حالياً.'}
 window.NET={garText,others,raid,send,slots:SLOTS,on:()=>on};
 $('njoin').onclick=()=>{S.name=clean($('nname').value);join()};$('npvp').onclick=()=>{pvp=!pvp;label()};$('nclose').onclick=()=>panel.hidden=true;
 function attack(){if(!on||!pvp||battle||!mode||performance.now()<cool)return;cool=performance.now()+500;snd('swing');for(const[id,o]of others){const dx=o.d.x-me.position.x,dz=o.d.z-me.position.z;if(Math.hypot(dx,dz)<2.6&&dx*Math.sin(myFace)+dz*Math.cos(myFace)>0)send(id,{k:'hit'})}}

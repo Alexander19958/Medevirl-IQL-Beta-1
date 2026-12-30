@@ -16,8 +16,8 @@ const g=GAR.gar(i),before=[g.s,g.a],r=GAR.versus(g,{s,a,hm:n(m.hm,1,3),dm:n(m.dm
 if(!r.won){loot=Math.min(500,Math.floor(Math.max(0,S.gold)*.1));S.gold-=loot;delete W.own[i];delete W.gar[i];say(`${o.d.n} احتل ${name} ونهب ${loot} ذهب`)}else say(`${name} صدّت غزو ${o.d.n}، خسرت ${before[0]-r.s+before[1]-r.a} جندي`);
 snd('horn');save();hud();reply({ok:true,taken:!r.won,loot,es:r.es,ea:r.ea})}
 function result(from,m){const o=S.raidOut;if(!o||m.op!==o.op||from!==o.to)return;if(!m.ok)return refund(String(m.why||'انرفض الغزو').slice(0,40));
-const s=int(m.es,o.s),a=int(m.ea,o.a),gold=m.taken?int(m.loot,500):0;settle(s,a,gold,`${m.taken?'احتليت القلعة! غنيمتك '+gold+' ذهب':'انصد غزوك'}، خسرت ${o.s-s+o.a-a} جندي`)}
+const s=int(m.es,o.s),a=int(m.ea,o.a),gold=m.taken?int(m.loot,500):0;if(m.taken){W.own[o.castle]=true;delete W.gar[o.castle]}settle(s,a,gold,`${m.taken?'احتليت القلعة! غنيمتك '+gold+' ذهب':'انصد غزوك'}، خسرت ${o.s-s+o.a-a} جندي`)}
 window.CASTLEWAR={attack,got(from,m,o){if(m.k==='craid')onRaid(from,m,o);else result(from,m)},
 buttons(box2,id,o){for(const[i]of o.d.gar||[]){const b=btn(`اغزُ ${TOWNS[i][0]} بكل جيشك (${S.sword+S.archer})`,()=>attack(id,i));b.disabled=!!S.raidOut||!(S.sword+S.archer);box2.appendChild(b)}}};
 // حفظ قديم فيه غزوة ما خلصت: ترجع الجنود مرة وحدة
-if(S.raidOut){const o=S.raidOut;delete S.raidOut;S.sword+=o.s;S.archer+=o.a;save();drawArmy()}}
+if(S.raidOut){const o=S.raidOut;delete S.raidOut;S.sword+=Math.floor(o.s/2);S.archer+=Math.floor(o.a/2);save();drawArmy();say('انقطعت الغزوة، ورجع نصف الجيش فقط')}}

@@ -23,7 +23,6 @@ function render(){if(fm.hidden)return;sheet.replaceChildren();const head=make('d
 const up=(title,desc,lv,max,cost,fn)=>{const r=make('div',sheet,undefined,'up'),i=make('div',r);make('strong',i,`${title} ${lv}/${max}`);make('small',i,desc);const b=btn(lv<max?`رقّي (${cost})`:'أقصى مستوى',()=>{buy(cost,fn);render()});b.disabled=lv>=max||S.gold<cost;r.appendChild(b)};
 up('القلعة','أبراج جديدة، دخل 20 ذهب وصحة 60 لكل مستوى',S.castle,5,600*S.castle,()=>{S.castle++;drawCastle()});
 up('الفلاحين','يحصدون أسرع ومحصول أكثر',S.farmLv,5,250*S.farmLv,()=>S.farmLv++);
-for(const k in BLD){const l=bl(k);up(BLD[k][0],BLD[k][2],l,5,BLD[k][1]*(l+1),()=>{S.b[k]=l+1;drawBuildings()})}
 for(const t of MAIN){const l=S.town[t]||0;up('مدينة '+TOWNS[t][0],'أسعار أحسن إلك وضريبة 25 ذهب لكل مستوى',l,3,800*(l+1),()=>S.town[t]=l+1)}
 make('h2',sheet,'أسعار البيع في المدن');const tb=make('table',sheet),h=make('tr',tb);make('th',h,'البضاعة');for(const t of MAIN)make('th',h,TOWNS[t][0]);
 for(const k in GOODS){const tr=make('tr',tb),best=Math.max(...MAIN.map(t=>sellP(t,k)));cell(tr,GOODS[k].n);for(const t of MAIN){cell(tr,`${sellP(t,k)} ${trend(t,k)}`);if(sellP(t,k)===best)tr.lastChild.style.fontWeight='900'}}}

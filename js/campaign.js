@@ -1,6 +1,6 @@
 const world=$('world'),wc=$('wc'),wx=wc.getContext('2d');
 S.world=S.world||{x:.5,y:.8,own:{},bands:[[.3,.45,70],[.7,.55,120],[.45,.25,200]]};const W=S.world;
-const TOWNS=[['قلعتك',.5,.8,{}],['بغداد',.72,.7,{wheat:1.5,wool:.7,grape:1.3}],['البصرة',.88,.9,{wheat:.7,carrot:1.6,milk:1.3}],['الموصل',.3,.2,{grape:.6,wool:1.6,egg:1.4}],['أربيل',.55,.12,{milk:.7,grape:1.7,carrot:.7}],['حصن الذئاب',.14,.55,{},150],['قلعة الغراب',.82,.22,{},320]];
+const TOWNS=[['قلعتك',.5,.8,{}],['أفالون',.72,.7,{wheat:1.5,wool:.7,grape:1.3}],['ميناء ويستمير',.88,.9,{wheat:.7,carrot:1.6,milk:1.3}],['نورثغيت',.3,.2,{grape:.6,wool:1.6,egg:1.4}],['ستونبريدج',.55,.12,{milk:.7,grape:1.7,carrot:.7}],['حصن الذئاب',.14,.55,{},150],['قلعة الغراب',.82,.22,{},320]];
 let dest=null,at=-1,safe=0,pay=0;
 function townUI(){const el=$('town'),a=[];const t=TOWNS[at],mk=(x,f,off)=>{const b=btn(x,()=>{f();townUI();hud()});b.disabled=!!off;a.push(b)};
 const head=document.createElement('div');head.textContent=`الذهب ${S.gold}، الجنود ${S.sword+S.archer}. `+(t?'أنت في '+t[0]:'اضغط على الخريطة للسفر.');a.push(head);

@@ -8,5 +8,5 @@ for(const k in GOODS){S.inv[k]=S.inv[k]||0;S.price[k]=S.price[k]||GOODS[k].sell}
 S.animals=S.animals||{chicken:0,sheep:0,cow:0};S.timer=S.timer||{};S.farmers=S.farmers||0;
 const $=id=>document.getElementById(id),view=$('view');
 let tab='farm',seed='wheat',battle=null;
-const say=t=>$('msg').textContent=t;
+let say=t=>$('msg').textContent=t;
 

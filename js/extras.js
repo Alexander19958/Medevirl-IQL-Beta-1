@@ -24,7 +24,7 @@ const fort=new THREE.Group();scene.add(fort);fort.visible=false;
 for(const x of[-9,9]){box(14,3.5,1,0x77726a,x,1.75,26,fort);cyl(1.4,1.6,6,0x827d72,x*1.8,3,26,fort);cyl(0,1.9,2,0x4a1c18,x*1.8,7,26,fort,8)}
 box(4,2.6,.1,0x0d0b09,0,1.3,26.4,fort);box(4.2,1.2,1,0x77726a,0,3.4,26,fort);for(let x=-15;x<=15;x+=2)box(.9,.6,1,0x827d72,x,4.3,26,fort);
 const title=()=>{const k=S.kills||0;return k>=300?'أسطورة':k>=150?'أمير':k>=60?'قائد':k>=20?'فارس':'فلاح'};
-let arena=false;const MATES={1:['حيدر الدرع',400,false,160,0x33506b],2:['سلمى الرامية',400,true,90,0x5a3a52],3:['عمر السيّاف',500,false,130,0x2f5a4a]};
+let arena=false;const MATES={1:['رولاند الدرع',400,false,160,0x33506b],2:['إيزولد الرامية',400,true,90,0x5a3a52],3:['غاريث السيّاف',500,false,130,0x2f5a4a]};
 const birds=[],puffs=[];for(let i=0;i<8;i++){const b=box(.5,.04,.14,0x1c1a18,0,9,0);b.castShadow=false;birds.push(b)}
 [[-16,7],[-12,8],[-16,11],[-11,12],[-14,15]].forEach(([x,z])=>{for(let i=0;i<3;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.22,6,5),new THREE.MeshBasicMaterial({color:0xb9b6b0,transparent:true,opacity:.35}));scene.add(p);puffs.push({p,x:x+.6,z,o:i/3})}});
 function ambient(t){birds.forEach((b,i)=>{const a=t*.25+i*.3;b.position.set(Math.cos(a)*(12+i),9+i%3+Math.sin(t*2+i)*.3,Math.sin(a)*(12+i));b.rotation.y=-a;b.rotation.z=Math.sin(t*8+i)*.35});puffs.forEach(s=>{const k=(t*.25+s.o)%1;s.p.position.set(s.x+k,3+k*2.5,s.z);s.p.scale.setScalar(.6+k*1.6)})}
