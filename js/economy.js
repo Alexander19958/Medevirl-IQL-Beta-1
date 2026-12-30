@@ -12,7 +12,7 @@ function ui(){hud();$('tabs').replaceChildren(...Object.keys(TABS).map(k=>btn(TA
 const a=[];
 if(tab==='farm')for(const k in CROPS)a.push(btn(`بذور ${CROPS[k].n} (${CROPS[k].seed})`,()=>{seed=k;ui()},k===seed));
 if(tab==='market')for(const k in GOODS){const b=btn(`بيع ${GOODS[k].n}: ${S.inv[k]} × ${S.price[k]}`,()=>{S.gold+=Math.round(S.inv[k]*S.price[k]*(1+.1*rk('trade')+.1*bl('market')));say('تم البيع.');S.inv[k]=0;ui()});b.disabled=!S.inv[k];a.push(b)}
-if(tab==='army')a.push(btn('جنّد سيّافاً (40)',()=>buy(40,()=>S.sword++)),btn('جنّد رامياً (60)',()=>buy(60,()=>S.archer++)),Object.assign(btn(S.wall<6?`قوِّ السور ${S.wall}/6 (${S.wall*100})`:'السور بأقصى مستوى 6/6',()=>{if(S.wall<6&&mats(10*S.wall,30*S.wall,S.wall*100))buy(S.wall*100,()=>S.wall++)}),{disabled:S.wall>=6}));
+if(tab==='army')a.push(btn('جنّد سيّافاً (40)',()=>canRecruit(1)&&buy(40,()=>S.sword++)),btn('جنّد رامياً (60)',()=>canRecruit(1)&&buy(60,()=>S.archer++)),Object.assign(btn(S.wall<6?`قوِّ السور ${S.wall}/6 (${S.wall*100})`:'السور بأقصى مستوى 6/6',()=>{if(S.wall<6&&mats(10*S.wall,30*S.wall,S.wall*100))buy(S.wall*100,()=>S.wall++)}),{disabled:S.wall>=6}));
 if(tab==='village'){for(const k in ANIMALS){const x=ANIMALS[k],b=btn(`اشترِ ${x.n} (${x.cost}) لديك ${S.animals[k]}`,()=>buy(x.cost,()=>{S.animals[k]++;animal(k);goal.set(14,0,-6)}));b.disabled=S.animals[k]>=8;a.push(b)}const f=btn(`وظّف فلاحاً (120) لديك ${S.farmers}`,()=>buy(120,()=>{S.farmers++;farmer();say('الفلاح يحصد ويعيد الزرع تلقائياً.')}));f.disabled=S.farmers>=4;a.push(f)}
 heroTabs(a);
 if(tab==='war'&&!S.king&&window.KING&&KING.ready())a.push(btn('👑 المعركة الأخيرة: ملك الأعداء',()=>KING.start()));

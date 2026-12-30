@@ -7,7 +7,7 @@ const head=document.createElement('div');head.textContent=`الذهب ${S.gold}�
 if(t&&t[4]){if(W.own[at]){}else mk(`حاصر ${t[0]} (قوة ${t[4]})`,()=>{const i=at;campFight(t[4],won=>{if(won)W.own[i]=true})},!power())}
 else if(at>0){for(const k in GOODS){const price=Math.round(GOODS[k].sell*(t[3][k]||1)),cost=Math.ceil(price*1.15);mk(`اشترِ ${GOODS[k].n} ${cost}`,()=>{S.gold-=cost;S.inv[k]++},S.gold<cost);mk(`بع ${GOODS[k].n} ${price} (${S.inv[k]})`,()=>{S.gold+=Math.round(price*(1+.1*rk('trade')));S.inv[k]--},!S.inv[k])}
 const J=S.job;if(!J){const ks=Object.keys(GOODS),k=ks[(at+S.day)%ks.length],n=3+(S.day%4),pay=Math.round(GOODS[k].sell*n*2);mk(`اقبل طلبية: ${n} ${GOODS[k].n} إلى ${TOWNS[at%4+1][0]} مقابل ${pay}`,()=>S.job={to:at%4+1,k,n,pay})}else if(J.to===at)mk(`سلّم ${J.n} ${GOODS[J.k].n} واستلم ${J.pay}`,()=>{S.inv[J.k]-=J.n;S.gold+=J.pay;S.job=null;gain(30)},S.inv[J.k]<J.n);else mk(`الغِ طلبية ${TOWNS[J.to][0]}: ${J.n} ${GOODS[J.k].n}`,()=>S.job=null);
-mk('جنّد سيّافاً (40)',()=>{S.gold-=40;S.sword++;drawArmy()},S.gold<40);mk('جنّد رامياً (60)',()=>{S.gold-=60;S.archer++;drawArmy()},S.gold<60)}
+mk('جنّد سيّافاً (40)',()=>{if(!canRecruit(1))return;S.gold-=40;S.sword++;drawArmy()},S.gold<40);mk('جنّد رامياً (60)',()=>{if(!canRecruit(1))return;S.gold-=60;S.archer++;drawArmy()},S.gold<60)}
 if(at>0&&at<5){S.mates=S.mates||[];const m=MATES[at];if(m&&!S.mates.includes(at))mk(`ضمّ ${m[0]} (${m[1]})`,()=>{S.gold-=m[1];S.mates.push(at)},S.gold<m[1]);
 mk('🏆 ادخل البطولة (50)',()=>{S.gold-=50;arena=true;campFight(60+(S.wins||0)*15,won=>{if(won){S.wins=(S.wins||0)+1;const p=120+S.wins*40;S.gold+=p;say('بطل الميدان! جائزتك '+p+' ذهب.')}});arena=false},S.gold<50)}
 mk('العودة إلى أرضي',()=>{world.hidden=true});el.replaceChildren(...a)}

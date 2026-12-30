@@ -1,6 +1,6 @@
 // إدارة المزرعة: الحقول والمحاصيل والمواسم والري والسماد
 S.irr=S.irr||0;S.fert=S.fert||0;
-const SEASONS=[['الربيع',1.25,0xffffff],['الصيف',1,0xfff0c8],['الخريف',.85,0xe8b880],['الشتاء',.55,0xdfe8ff]];
+const SEASONS=[['الربيع',1.25,0xffffff],['الصيف',1,0xfff0c8],['الخريف',.85,0xe8b880],['الشتاء',.25,0xdfe8ff]];
 const season=()=>SEASONS[Math.floor((S.day-1)/8)%4];
 const grow=()=>season()[1]*(1+.2*rk('farm')+.15*bl('mill')+.2*S.irr);
 const isRipe=p=>p.crop&&p.age>=CROPS[p.crop].t;

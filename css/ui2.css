@@ -35,3 +35,14 @@ button{background:linear-gradient(#3a3026,#1d1813);border:1px solid #7a6440;box-
 #ftool,#dis{position:fixed;left:50%;transform:translateX(-50%);z-index:6;background:#101116ee;color:#fff;padding:8px 12px;border-radius:8px;text-align:center}
 #ftool{top:100px}#dis{top:170px}
 #grpbtn{position:fixed;left:50%;transform:translateX(-50%);top:196px;z-index:5}
+
+#dock{position:absolute;left:8px;bottom:56px;display:grid;grid-template-columns:repeat(2,126px);gap:6px;z-index:2}
+#dock>button{position:static!important;width:100%!important;height:34px;margin:0;font-size:12px;white-space:nowrap;overflow:hidden;padding:0 4px}
+#rside{position:absolute;right:8px;top:70px;width:200px;display:flex;flex-direction:column;gap:8px;z-index:2;max-height:calc(100% - 140px);overflow-y:auto}
+#rside>*{position:static!important;width:auto!important;margin:0!important;transform:none!important}
+#rside>[hidden],#dock>[hidden],#dbar>[hidden],.raidmark[hidden]{display:none!important}
+.battle #dock,.battle #rside{display:none}
+#dbar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:6px;z-index:5;white-space:nowrap}
+#grpbtn{position:static;transform:none}
+.raidmark{position:absolute;transform:translate(-50%,-50%);background:#b3261eee;color:#fff;border:2px solid #fff;border-radius:16px;padding:4px 10px;font-size:13px;white-space:nowrap;pointer-events:none;z-index:2}
+@media(max-width:700px){#rside{width:150px;top:96px;max-height:30%;font-size:11px}#dock{grid-template-columns:repeat(3,96px)!important;gap:4px}#dock>button{font-size:10px;height:30px}#map{width:90px;height:90px}}

@@ -20,7 +20,7 @@ for(const k in GOODS){const tr=make('tr',tb),b=btn('اشترِ',()=>{S.gold-=buy
 // شاشة الترقيات والأسعار
 const fm=make('div',document.body,undefined,'');fm.id='emp';fm.hidden=true;const sheet=make('div',fm,undefined,'sheet');
 function render(){if(fm.hidden)return;sheet.replaceChildren();const head=make('div',sheet,undefined,'fhead');make('h2',head,'المملكة والتجارة');make('span',head,'الذهب '+S.gold);head.appendChild(btn('إغلاق',()=>fm.hidden=true));
-const up=(title,desc,lv,max,cost,fn)=>{const r=make('div',sheet,undefined,'up'),i=make('div',r);make('strong',i,`${title} ${lv}/${max}`);make('small',i,desc);const b=btn(lv<max?`رقّي (${cost})`:'أقصى مستوى',()=>{buy(cost,fn);render()});b.disabled=lv>=max||S.gold<cost;r.appendChild(b)};
+const up=(title,desc,lv,max,cost,fn)=>{const r=make('div',sheet,undefined,'up'),i=make('div',r);make('strong',i,`${title} ${lv}/${max}`);make('small',i,desc+(title==='الفلاحين'?'':` | ${40*Math.max(1,lv)} خشب و${60*Math.max(1,lv)} حجر`));const b=btn(lv<max?`رقّي (${cost})`:'أقصى مستوى',()=>{if(title!=='الفلاحين'&&!mats(40*Math.max(1,lv),60*Math.max(1,lv),cost))return;buy(cost,fn);render()});b.disabled=lv>=max||S.gold<cost;r.appendChild(b)};
 up('القلعة','أبراج جديدة، دخل 20 ذهب وصحة 60 لكل مستوى',S.castle,5,600*S.castle,()=>{S.castle++;drawCastle()});
 up('الفلاحين','يحصدون أسرع ومحصول أكثر',S.farmLv,5,250*S.farmLv,()=>S.farmLv++);
 for(const t of MAIN){const l=S.town[t]||0;up('مدينة '+TOWNS[t][0],'أسعار أحسن إلك وضريبة 25 ذهب لكل مستوى',l,3,800*(l+1),()=>S.town[t]=l+1)}

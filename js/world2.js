@@ -26,18 +26,15 @@ seg(-7,-10.1,.6,9.8);seg(7,-10.1,.6,9.8);seg(0,-15,14,.6);seg(-4.6,-5.3,4.8,.6);
 for(const x of[-1.9,1.9])tower(walls,x,-5.3,.55,h+1.3);put(walls,'box',STONE,0,h+.35,-5.3,2.8,.5,.7);flag(walls,-1.9,h+3.2,-5.3)};
 // مباني التطوير
 drawBuildings=()=>{built.clear();for(const k in BLD){const n=bl(k),x=BLD[k][3],z=BLD[k][4];if(!n)continue;
+if(k==='house')[[-16,7,0],[-12,8.2,.15],[-16.4,11,1.57],[-11,12,-1.5],[-14,15,3.14],[-17,-2,1.57],[-17.5,15,.6],[-10.8,15.5,-.5],[20,6,1],[23.5,8.5,4]].slice(0,n*2).forEach(([a,b,r])=>cottage(built,a,b,r));
 if(k==='tower'){tower(built,x,z,.85,2.4+n*.5,SLATE);flag(built,x,4.6+n*.5,z);continue}const g=cottage(built,x,z,0,.95+n*.07,k==='chapel'||k==='smith'?SLATE:RED);
 if(k==='mill'){const hub=new THREE.Group();hub.position.set(0,2,1.15);g.add(hub);for(let a=0;a<4;a++){const arm2=new THREE.Group();arm2.rotation.z=a*Math.PI/2;hub.add(arm2);put(arm2,'box',WOOD,0,1,0,.08,2,.06);put(arm2,'box',0xf5efe0,.25,1.2,0,.42,1.4,.03)}g.userData.hub=hub}
 if(k==='chapel'){tower(g,-1.3,-.3,.42,3,SLATE);put(g,'box',0xf5efe0,-1.3,5.6,-.3,.08,.6,.08);put(g,'box',0xf5efe0,-1.3,5.7,-.3,.34,.08,.08)}
 if(k==='smith'){put(g,'box',DARK,1.35,.4,.5,.5,.5,.4);put(g,'ball',0xff7a20,1.35,.75,.5,.16,.16,.16)}
 if(k==='market'||k==='stable')for(let i=0;i<n;i++)put(g,'cyl',WOOD,-1.4,.25,-.6+i*.45,.2,.5,.2)}};
 // القرية: ساحة وبيوت وكنيسة وبئر وسوق
-[[-16,7,0],[-12,8.2,.15],[-16.4,11,1.57],[-11,12,-1.5],[-14,15,3.14],[-17,-2,1.57],[-17.5,15,.6],[-10.8,15.5,-.5]].forEach(([x,z,r],i)=>cottage(W2,x,z,r,1,i%3===2?SLATE:RED));
-cottage(W2,-16,-6.5,0,1.35,SLATE);tower(W2,-17.8,-6.5,.8,5,SLATE);put(W2,'box',0xf5efe0,-17.8,8.5,-6.5,.1,.9,.1);put(W2,'box',0xf5efe0,-17.8,8.65,-6.5,.5,.1,.1);
 put(W2,'cyl',0x8d887c,-13.8,.35,10,.75,.7,.75);put(W2,'cyl',0x3f8fc0,-13.8,.72,10,.55,.05,.55);for(const a of[-.62,.62])put(W2,'box',WOOD,-13.8+a,1.2,10,.1,1.6,.1);put(W2,'prism',RED,-13.8,1.9,10,1.6,.6,1.1);
 function stall(x,z,c){put(W2,'box',WOOD,x,.5,z,1.7,.7,.9);for(const a of[-.8,.8])for(const b of[-.45,.45])put(W2,'box',WOOD,x+a,1.1,z+b,.08,2,.08);for(let i=0;i<5;i++)put(W2,'box',i%2?0xf5efe0:c,x-.72+i*.36,2.12,z,.36,.1,1.2);for(let i=0;i<6;i++)put(W2,'ball',[0xe8b83a,0xd9542f,0x7a9a3a][i%3],x-.6+i*.24,.98,z,.13,.13,.13)}
-stall(-9.8,-.6,RED);stall(-9.8,1.6,0x2f6db5);cottage(W2,9.6,0,-1.57,1.2,SLATE);flag(W2,9.6,3.3,0);
-for(const[x,z]of[[20,6],[23.5,8.5],[20,11],[-17,-19],[-13,-21],[-18,-23],[-8,-19.5],[27,2],[29,-5],[-32,8],[-33,15],[-30,22]])cottage(W2,x,z,rnd(0,6.3),rnd(.85,1.05),Math.random()<.7?RED:SLATE);
 // المعسكر المعادي
 for(const x of[-4,0,4]){put(W2,'prism',0x8a3038,x,0,19.5,2.6,1.8,2.2);put(W2,'box',DARK,x,.55,20.62,.6,1.1,.04);flag(W2,x,1.7,19.5)}const fl=put(W2,'cone',0xff8a1f,2,.45,17,.25,.8,.25);for(let i=0;i<6;i++)put(W2,'ball',0x77726a,2+Math.cos(i)*.4,.08,17+Math.sin(i)*.4,.12,.1,.12);
 // سياج وقش وبراميل وعربات
