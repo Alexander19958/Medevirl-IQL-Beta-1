@@ -51,7 +51,7 @@ function journal(){js.replaceChildren();make('h2',js,'التاج المكسور'
 if(!s)make('p',js,'انتهت القصة. المملكة إلك.');else{make('small',js,`${C[s[0]]} | ${T.i}/${Q.length}`);make('h3',js,s[3]);if(s[2]!==null)make('p',js,'المكان: '+TOWNS[s[2]][0]);if(need(s))make('p',js,need(s));
 const go=here(s)&&ready(s);if(go)js.appendChild(btn(s[1]==='fight'?'ابدأ المعركة':s[1]==='bring'?'سلّم':'تابع',sAct));
 if(s[2]!==null&&!here(s))js.appendChild(btn('سافر إلى '+TOWNS[s[2]][0],()=>{jm.hidden=true;$('wbtn').click();dest=[TOWNS[s[2]][1],TOWNS[s[2]][2]];at=-1;townUI()}))}
-if(T.log.length){make('h3',js,'ما اكتشفته');T.log.slice(-6).reverse().forEach(t=>make('p',js,'✓ '+t,'done'))}js.appendChild(btn('إغلاق',()=>jm.hidden=true));jm.hidden=false;if(document.exitPointerLock)document.exitPointerLock()}
+if(T.log.length){make('h3',js,'ما اكتشفته');T.log.slice(-6).reverse().forEach(t=>make('p',js,'✓ '+t,'done'))}make('h3',js,'أهداف المملكة');QUESTS.forEach(([n,,r],i)=>make('p',js,`${i<S.q?'✓':'○'} ${n}${r?' ('+r+' ذهب)':''}`,i<S.q?'done':undefined));js.appendChild(btn('إغلاق',()=>jm.hidden=true));jm.hidden=false;if(document.exitPointerLock)document.exitPointerLock()}
 const sb=btn('📜 القصة',journal);sb.id='sbtn';document.body.appendChild(sb);
 const town2=townUI;townUI=()=>{town2();const s=cur();if(s&&s[2]!==null&&at===s[2]){const b=btn('📜 '+s[3],()=>ready(s)?sAct():journal());b.className='storygo';$('town').prepend(b)}};
 const hud4=hud;hud=()=>{hud4();const s=cur();if(!s)return;const q=$('quest');q.replaceChildren();make('small',q,C[s[0]]);make('strong',q,s[3]);make('em',q,s[2]!==null?'في '+TOWNS[s[2]][0]:need(s)||'افتح "القصة"')};

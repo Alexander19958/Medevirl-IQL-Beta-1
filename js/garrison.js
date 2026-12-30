@@ -17,8 +17,8 @@ const army2=g=>{const k=boost(g);return troops(g.s,g.a,hpM()*k,dmgM()*k,0).conca
 function sim(g,pow){if(!(g.s+g.a)&&!bl('tower')&&!en(idx(g)))return{won:wallsHold(pow),s:0,a:0};const D=army2(g),E=[];
 for(let k=0;k<Math.max(3,Math.min(30,Math.round(pow/12)));k++)E.push({hp:Math.max(10,28+S.level*3-S.wall*2),d:(7+S.level*.5)*S.diff*.8});duel(D,E);return{won:!E.some(u=>u.hp>0)||(!(g.s+g.a)&&wallsHold(pow)),...left(D),e:cnt(D)}}
 // لاعب ضد لاعب: نفس القواعد، وجيش المهاجم الحقيقي بدل الأعداء
-function versus(g,x){if(!(g.s+g.a)&&!bl('tower')&&!en(idx(g))){const won=wallsHold((x.s*10+x.a*14)*(x.hm+x.dm)/2);return{won,s:0,a:0,es:x.s,ea:x.a}}
-const D=army2(g),E=troops(x.s,x.a,x.hm,x.dm,S.wall*2);duel(D,E);const e=left(E);S.eg[idx(g)]=cnt(D);return{won:!E.some(u=>u.hp>0)||D.some(u=>u.hp>0),...left(D),es:e.s,ea:e.a}}
+function versus(g,x){if(!(g.s+g.a)&&!bl('tower')&&!en(idx(g))){const won=wallsHold((x.s*10+x.a*14+Object.entries(x.e||{}).reduce((t,[k,n])=>t+ELITE[k].p*n,0))*(x.hm+x.dm)/2);return{ee:x.e,won,s:0,a:0,es:x.s,ea:x.a}}
+const D=army2(g),E=troops(x.s,x.a,x.hm,x.dm,S.wall*2).concat(Object.entries(x.e||{}).flatMap(([k,n])=>Array.from({length:n},()=>({k,t:1,a:false,hp:Math.max(10,ELITE[k].hp*x.hm-S.wall*2),d:ELITE[k].p*.8*x.dm}))));duel(D,E);const e=left(E);S.eg[idx(g)]=cnt(D);return{won:!E.some(u=>u.hp>0)||D.some(u=>u.hp>0),...left(D),es:e.s,ea:e.a,ee:cnt(E)}}
 const chance=(g,p)=>{let w=0;for(let k=0;k<40;k++)w+=sim(g,p).won;return Math.round(w/40*100)},need=p=>{for(let n=1;n<=60;n++)if(chance({s:n,a:0},p)>=80)return n;return 60};
 // إيداع واسترجاع
 function move(i,key,n){const k=key==='s'?'sword':'archer';if(!W.own[i]||S.pending==i||battle)return 0;const g=gar(i);n=Math.trunc(n);n=n>0?Math.min(n,int(S[k])):-Math.min(-n,g[key]);if(!n)return 0;S[k]-=n;g[key]+=n;drawArmy();save();return n}

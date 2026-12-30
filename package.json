@@ -1,7 +1,7 @@
 {
   "name": "knight-of-the-kingdom",
   "productName": "Knight of the Kingdom",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Medieval farming, trading and war game",
   "author": "Al-Mazareeg Game Studio",
   "main": "main.js",

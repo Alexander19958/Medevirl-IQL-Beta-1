@@ -24,3 +24,14 @@ button{background:linear-gradient(#3a3026,#1d1813);border:1px solid #7a6440;box-
 .logrow b{color:#ffd24a;white-space:nowrap}
 #catbtn{position:fixed;left:50%;transform:translateX(-50%);top:110px;z-index:5}
 #catbtn[hidden]{display:none}
+#ladbtn{position:fixed;left:50%;transform:translateX(-50%);top:152px;z-index:5}
+#ladbtn[hidden]{display:none}
+#kbtn{position:absolute;right:12px;top:262px;width:134px;z-index:1;font-size:12px}
+.battle #kbtn{display:none}
+#kw{position:fixed;inset:0;z-index:7;background:#000b;display:grid;place-items:center;padding:12px;text-align:center}
+#kw[hidden],#ftool[hidden],#dis[hidden],#grpbtn[hidden]{display:none}
+#kw .sheet{width:min(100%,460px);max-height:85vh;overflow-y:auto}
+#kw .sheet button{margin:3px}
+#ftool,#dis{position:fixed;left:50%;transform:translateX(-50%);z-index:6;background:#101116ee;color:#fff;padding:8px 12px;border-radius:8px;text-align:center}
+#ftool{top:100px}#dis{top:170px}
+#grpbtn{position:fixed;left:50%;transform:translateX(-50%);top:196px;z-index:5}
