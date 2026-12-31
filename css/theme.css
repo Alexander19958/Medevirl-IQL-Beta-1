@@ -19,3 +19,4 @@ button.sel,button.on,#dockbtn,.confirm{background:linear-gradient(var(--red),var
 #menu img.logo{width:auto;max-height:26vh;flex-shrink:0}
 #dockbtn{z-index:3}#dock{max-height:calc(100vh - 260px);overflow-y:auto}
 #menu img{max-width:100%}#menu img[src*='icon.png']{width:auto!important;height:auto!important;max-height:26vh;flex-shrink:0}
+#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#0a0604a0 100%)}
