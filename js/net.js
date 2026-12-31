@@ -24,9 +24,9 @@ if(m.k==='hit'&&pvp&&!battle&&Math.hypot(o.d.x-me.position.x,o.d.z-me.position.z
 else if(m.k==='gift'){const v=num(m.v,0,100);S.gold+=v;say('وصلتك هدية '+v+' ذهب من '+o.d.n)}
 else if((m.k==='craid'||m.k==='cres')&&window.CASTLEWAR)CASTLEWAR.got(from,m,o);
 else if(m.k==='ko')say('هزمت '+o.d.n+'!')}
-function drop(){on=false;isHost=false;clients.clear();hostConn=null;update([]);if(peer){peer.destroy();peer=null}}
+function drop(){window.netOn=false;on=false;isHost=false;clients.clear();hostConn=null;update([]);if(peer){peer.destroy();peer=null}}
 function rejoin(){drop();info('جاري إعادة الاتصال...');clearTimeout(retry);retry=setTimeout(join,800+Math.random()*2500)}
-function ready(){on=true;heard=Date.now();info('متصل بالعالم');if(!mode&&!battle)setMode();panel.hidden=true;menu.hidden=true;say('دخلت العالم الأونلاين')}
+function ready(){window.netOn=true;on=true;heard=Date.now();info('متصل بالعالم');if(!mode&&!battle)setMode();panel.hidden=true;menu.hidden=true;say('دخلت العالم الأونلاين')}
 function join(){drop();info('جاري الاتصال...');peer=new Peer(WORLD,window.PEER_OPTS);
 peer.on('open',()=>{isHost=true;myId=WORLD;ready()});
 peer.on('connection',c=>{if(clients.size>=7){c.on('open',()=>c.close());return}c.on('open',()=>clients.set(c.peer,{conn:c}));

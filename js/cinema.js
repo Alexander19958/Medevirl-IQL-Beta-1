@@ -260,7 +260,7 @@ for(let i=0;i<3;i++){const s=[W>>(i+1)||1,H>>(i+1)||1];R['a'+i]=rt(...s);R['b'+i
 refl.rt.setSize(...half)};
 
 // ================= الإطار =================
-const r0=ren.render.bind(ren),prevVP=new T.Matrix4(),curVP=new T.Matrix4(),prevPos=V3(0,0,0);let last=0,scanAt=0,warm=false,slow=0,lite=mobile;
+const r0=ren.render.bind(ren),prevVP=new T.Matrix4(),curVP=new T.Matrix4(),prevPos=V3(0,0,0);let lastReal=0,last=0,scanAt=0,warm=false,slow=0,lite=mobile;
 const draw=(m,target)=>{quad.material=m;ren.setRenderTarget(target);r0(qs,qc)};
 const mirror=c=>{const H0=.05,m=refl.cam;if(c.position.y<=H0)return false;
 const pos=c.position.clone();pos.y=2*H0-pos.y;const dir=V3(0,0,-1).applyQuaternion(c.quaternion);dir.y*=-1;const up=V3(0,1,0).applyQuaternion(c.quaternion);up.y*=-1;
@@ -272,9 +272,9 @@ const fr=new T.Frustum(),box3=new T.Box3();
 
 ren.render=(sc,c)=>{if(sc!==scene)return r0(sc,c);
 const on=S.cine&&S.gfx!==2;dome.visible=on;if(!on){scene.environment=null;return r0(sc,c)}
-const now=performance.now(),dt=Math.min(.1,(now-last)/1000||.016);last=now;time.value=now/1000;
+const now=performance.now(),dt=Math.min(.1,(now-last)/1000||.016);last=now;const rt_=window.realNow?realNow():now,rdt=Math.min(.1,(rt_-lastReal)/1000);lastReal=rt_;time.value=now/1000;
 // خفّض الجودة تلقائياً على الأجهزة الضعيفة
-if(!window.CINE_FIXED&&!lite&&!document.hidden){slow=dt>.04?slow+dt:Math.max(0,slow-dt*2);if(slow>5)lite=true}
+if(!window.CINE_FIXED&&!lite&&!document.hidden){slow=rdt>.04?slow+rdt:Math.max(0,slow-rdt*2);if(slow>5)lite=true}
 alloc();if(!dome.parent)scene.add(dome);dome.position.copy(c.position);if(c.far<700||c.near<.3){c.far=700;c.near=.35;c.updateProjectionMatrix()}
 golden.value=S.golden?1:0;skyMat.uniforms.day.value=Math.max(0,Math.min(1,.5+Math.cos(now/1000/240*Math.PI*2)))*.7+.3;
 sunW.value.copy(sun.position).sub(sun.target.position).normalize();sunView.value.copy(sunW.value).transformDirection(c.matrixWorldInverse);

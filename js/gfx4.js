@@ -22,7 +22,7 @@ const system=(n,color,size,add)=>{const geo=new THREE.BufferGeometry(),a=new Flo
 return{emit(x,y,z,vx,vy,vz,life){const i=next++%n;a.set([x,y,z],i*3);vel[i].v.set(vx,vy,vz);vel[i].life=life},step(dt,g){vel.forEach((q,i)=>{if(q.life<=0)return;q.life-=dt;q.v.y-=g*dt;a[i*3]+=q.v.x*dt;a[i*3+1]+=q.v.y*dt;a[i*3+2]+=q.v.z*dt;if(q.life<=0)a[i*3+1]=-50});geo.attributes.position.needsUpdate=true},alive:()=>vel.filter(q=>q.life>0).length}};
 const dust=system(220,0xffd58a,.09,true),leaves=system(90,0xc9782a,.16),sparks=system(200,0xffa62a,.14,true),R=(a,b)=>a+Math.random()*(b-a);window.fx={sparks,dust,leaves,flags};
 const hit0=hit;hit=(u,d)=>{hit0(u,d);const p=u&&u.g&&u.g.position;if(p)for(let i=0;i<9;i++)sparks.emit(p.x,p.y+1,p.z,R(-2,2),R(1,3),R(-2,2),R(.3,.6))};
-let last=performance.now();const tick=t=>{requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000);last=t;cloth(t);
+let last=performance.now();const tick=t=>{requestAnimationFrame(tick);const dt=Math.min(.05,(t-last)/1000);last=t;if(dt>0)cloth(t);
 if(Math.random()<.6)dust.emit(cam.position.x+R(-14,14),R(.3,5),cam.position.z-R(4,28),R(-.2,.3),R(-.05,.15),R(-.2,.2),R(3,6));
 if(Math.random()<.15)leaves.emit(R(10,22),R(2,4),R(-20,-8),R(.3,1),R(0,.3),R(-.2,.5),R(3,5));dust.step(dt,0);leaves.step(dt,.25);sparks.step(dt,7)};requestAnimationFrame(tick);
 // الساعة الذهبية وACES: تطبق قبل كل رسم حتى لا يلغيها تبدل الليل والنهار
