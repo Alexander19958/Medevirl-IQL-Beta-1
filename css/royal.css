@@ -86,3 +86,20 @@ html body.touch.battle #dbar{top:148px;bottom:auto!important;right:6px;left:auto
 #cinebtn::before{content:'🎬'}#cinebtn::after{content:'سينمائي'}
 html body.touch #dock>button::before,html body.touch #dock>button::after{display:none}
 @media (max-width:520px){html body.touch #top{gap:2px;padding:4px 3px}html body.touch .res{padding:0 2px}html body.touch .res strong{font-size:11.5px}html body.touch .res small{font-size:8.5px}html body.touch .who{margin:0}html body.touch .who b{width:26px;height:26px;font-size:12px}}
+/* بطاقة الغارة: مكان ثابت تحت الخريطة المصغرة */
+#raidbox{position:absolute;left:12px;top:262px;display:flex;flex-direction:column;gap:5px;z-index:2;pointer-events:none}
+html body #raidbox .raidmark{position:static;transform:none;display:flex;align-items:center;gap:8px;width:190px;padding:6px 8px;direction:rtl;background:linear-gradient(#efe3c4,#d3c092);color:var(--inkd);border:1px solid #7a5b2a;border-radius:3px;box-shadow:0 4px 12px #0008;line-height:1.35;white-space:nowrap}
+html body #raidbox .raidmark[hidden]{display:none}
+.raidmark>b{width:30px;height:30px;flex:none;display:grid;place-items:center;border-radius:50%;background:var(--wax);color:#fff3d6;border:2px solid var(--brass)}
+.raidmark>span{flex:1;min-width:0}.raidmark small{display:block;font-size:10px;color:var(--wax)}.raidmark strong{display:block;font-size:12px}
+.raidmark>em{font-style:normal;font-weight:900;font-size:15px;font-variant-numeric:tabular-nums;direction:ltr}
+html body #raidbox .raidmark.soon{background:linear-gradient(#a8321f,#6e1c12);color:#fff3d6;border-color:var(--brass2)}.raidmark.soon small{color:#ffe2a0}
+/* أزرار الوقت */
+#timebar{position:absolute;left:12px;top:218px;display:flex;gap:5px;z-index:3}#timebar[hidden],#pausetag[hidden]{display:none}
+html body #timebar button{height:36px;min-width:62px;padding:0 8px;font-size:13px;font-weight:900}
+#pausetag{position:absolute;left:50%;top:172px;transform:translateX(-50%);padding:3px 14px;background:#1d140de6;border:1px solid var(--brass);border-radius:3px;color:var(--brass2);pointer-events:none;z-index:2;white-space:nowrap}
+.battle #raidbox{display:none}
+body.touch #timebar{top:142px;left:8px}body.touch #timebar button{min-width:44px;height:38px}
+body.touch #raidbox{top:186px;left:8px}body.touch #raidbox .raidmark{width:158px;gap:5px;padding:4px 6px}body.touch .raidmark>b{width:24px;height:24px;font-size:11px}body.touch .raidmark strong{font-size:11px}body.touch .raidmark>em{font-size:12px}
+body.touch.battle #timebar{top:142px}
+@media (max-height:520px){body.touch #timebar,body.touch.battle #timebar{top:44px;left:82px}body.touch #raidbox{top:116px}}

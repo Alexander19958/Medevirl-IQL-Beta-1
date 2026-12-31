@@ -13,7 +13,7 @@ addEventListener('keydown',e=>{if(!menu.hidden)return;if(e.code==='KeyV'&&!e.rep
 document.querySelectorAll('#pad button').forEach(b=>{b.onpointerdown=()=>press(b.dataset.k,true);b.onpointerup=b.onpointerleave=b.onpointercancel=()=>press(b.dataset.k,false)});
 S.plots.forEach((_,i)=>drawPlot(i));drawArmy();drawWalls();ui();
 let last=performance.now(),tick=0;
-ren.setAnimationLoop(now=>{const dt=menu.hidden?Math.min((now-last)/1000,.1):0;last=now;if(!S)return;
+ren.setAnimationLoop(now=>{const dt=menu.hidden?Math.min((now-last)/1000,Math.min(.2,.1*(window.gameSpeed||1))):0;last=now;if(!S)return;
 S.plots.forEach((p,i)=>{if(!p.crop)return;p.age+=dt*(typeof grow==='function'?grow():1);const k=Math.min(1,p.age/CROPS[p.crop].t);plants[i].children.forEach(u=>u.scale.setScalar(.25+.75*k));soils[i].material.color.set(k<1?0x6b4527:0xb58a3c)});
 tribute(dt);if(!world.hidden&&!battle)worldStep(dt);
 if(battle)step(dt);
