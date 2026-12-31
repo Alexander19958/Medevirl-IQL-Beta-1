@@ -21,3 +21,15 @@ button.sel,button.on,#dockbtn,.confirm{background:linear-gradient(var(--red),var
 #menu img{max-width:100%}#menu img[src*='icon.png']{width:auto!important;height:auto!important;max-height:26vh;flex-shrink:0}
 #vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#0a0604a0 100%)}
 .dmg{position:absolute;transform:translate(-50%,-50%);color:#fff;font:900 20px "Noto Kufi Arabic",sans-serif;text-shadow:0 2px 4px #000,0 0 3px #000;pointer-events:none;animation:dmg .7s ease-out forwards;z-index:4}.dmg.own{color:#ff5a5a}@keyframes dmg{to{margin-top:-46px;opacity:0}}
+#kmap{position:absolute;pointer-events:none;border-radius:8px;border:2px solid #E21B2D;box-shadow:0 6px 18px #0009;z-index:2}#kmap[hidden]{display:none}
+#map{border-radius:8px!important}.battle #kmap{display:block}
+#dockbtn{display:none!important}
+#dock,#dock.open{display:flex!important;position:absolute;top:62px;bottom:auto!important;left:158px;right:216px;justify-content:safe center;gap:3px;overflow-x:auto;background:none;border:0;padding:0;max-height:none}
+.battle #dock{display:none!important}
+#dock>button{flex:0 0 50px;width:50px!important;height:52px!important;font-size:0!important;border-radius:10px!important;white-space:normal!important;padding:2px!important;line-height:1.2}
+#dock>button::before{display:block;font-size:19px}#dock>button::after{display:block;font-size:9px}
+#vbtn::before{content:'👁'}#vbtn::after{content:'المنظور'}#wbtn::before{content:'🧭'}#wbtn::after{content:'الحملة'}#mbtn::before{content:'☰'}#mbtn::after{content:'القائمة'}#fbtn::before{content:'🐄'}#fbtn::after{content:'المزرعة'}#ubtn::before{content:'⬆'}#ubtn::after{content:'الترقيات'}#sbtn::before{content:'📜'}#sbtn::after{content:'القصة'}#logbtn::before{content:'🔔'}#logbtn::after{content:'الأحداث'}#kbtn::before{content:'🏰'}#kbtn::after{content:'المملكة'}#nbtn::before{content:'🌍'}#nbtn::after{content:'أونلاين'}#ecobtn::before{content:'📊'}#ecobtn::after{content:'الاقتصاد'}#shopbtn::before{content:'🏗'}#shopbtn::after{content:'الورشة'}#landbtn::before{content:'🗺'}#landbtn::after{content:'الأراضي'}#townbtn::before{content:'🏘'}#townbtn::after{content:'البلدة'}#carbtn::before{content:'🐎'}#carbtn::after{content:'القوافل'}#goldbtn::before{content:'🌇'}#goldbtn::after{content:'الإضاءة'}
+#msg{margin-top:56px}
+#world{background:#101116!important}#wc{outline:3px solid #E21B2D;outline-offset:-3px;cursor:pointer}
+@media(max-width:700px){#dock,#dock.open{left:6px;right:6px;top:auto;bottom:var(--pb,170px)!important;justify-content:flex-start}}
+#rside,#dbar{}body:has(#world:not([hidden])) #dbar,body:has(#world:not([hidden])) #dock{display:none!important}
