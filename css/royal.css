@@ -1,0 +1,88 @@
+/* واجهة "ديوان المملكة": خشب جوز، رَقّ، ونحاس. ومعها تخطيط الهاتف */
+:root{--wood1:#3b2a1c;--wood2:#1d140d;--brass:#b8914a;--brass2:#e5c57c;--parch:#e9dcbc;--parch2:#cdb98d;--inkd:#2c1d0e;--wax:#8c2318;--gold:#d9b465;--ink:#f1e6cb;--red:#a8321f;--dred:#6e1c12;--iron:linear-gradient(180deg,rgba(55,39,26,.96),rgba(26,18,12,.97))}
+html body{color:var(--ink)}
+html body button{background:linear-gradient(#4a3422,#2a1c11)!important;color:var(--parch)!important;border:1px solid var(--brass)!important;border-radius:3px!important;box-shadow:inset 0 0 0 1px #000a,inset 0 0 0 3px #b8914a2e,0 2px 5px #0007;text-shadow:0 1px 1px #000;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html body button:hover:enabled{border-color:var(--brass2)!important;filter:brightness(1.18)}
+html body button.on,html body button.sel,html body .confirm,html body #play,html body #tabs button.on,html body #acts button.on{background:linear-gradient(var(--parch),var(--parch2))!important;color:var(--inkd)!important;border-color:var(--brass2)!important;text-shadow:none}
+html body button.on em,html body #acts button.on em{color:var(--wax)!important}
+html body #top{background:linear-gradient(#3b2a1c,#1d140d);border:0;border-bottom:3px double var(--brass);box-shadow:0 5px 14px #0009;gap:6px;justify-content:center}
+html body .who{margin-inline-end:18px}html body .who b{background:radial-gradient(#b5402f,#6e1c12);border:2px solid var(--brass2);border-radius:50%;transform:none;width:38px;height:38px}
+html body .who u{background:var(--brass2)}
+html body .res{border:1px solid #b8914a66;border-radius:2px;background:#0004;min-width:82px;padding:1px 10px}
+html body .res small{color:var(--parch2)!important}html body .res strong{color:#fff3d6}
+html body #panel{left:50%;right:auto;transform:translateX(-50%);width:min(940px,100%);background:linear-gradient(#3b2a1c,#1d140d)!important;border:2px solid var(--brass)!important;border-bottom:0!important;border-radius:10px 10px 0 0;box-shadow:0 -6px 18px #0009,inset 0 0 0 3px #0006;scrollbar-width:thin}
+html body #quest,html body #guide{background:linear-gradient(#efe3c4,#d3c092)!important;color:var(--inkd);border:1px solid #7a5b2a!important;border-right:5px solid var(--wax)!important;border-radius:2px!important;box-shadow:0 4px 12px #0008;text-shadow:none}
+html body #quest small,html body #quest em,html body #guide small,html body #guide em{color:var(--wax)!important}
+html body #map{border:3px solid var(--wood2)!important;box-shadow:0 0 0 2px var(--brass),0 6px 14px #0009}
+html body #kmap{border:2px solid var(--brass2)}
+html body .sheet{background:linear-gradient(#3b2a1c,#1f150e)!important;border:2px solid var(--brass)!important;border-radius:6px!important;outline:4px solid #000a;color:var(--ink)}
+html body .sheet h2,html body .sheet h3{color:var(--brass2);border-bottom:1px solid #b8914a77}
+html body #ftool,html body #dis,html body #ttool,html body #ghostbar{background:#2a1c11f2;border:1px solid var(--brass)}
+html body .raidmark{background:var(--wax);border-color:var(--brass2)}
+html body #menu{background:radial-gradient(ellipse at center,#2a1c11cc,#0d0906f5)}
+html body #wc{outline-color:var(--brass)}html body #world{background:var(--wood2)!important}
+#touch,#mnav{display:none}
+
+/* ============ الهاتف ============ */
+body.touch{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}
+body.touch textarea,body.touch input{user-select:text;-webkit-user-select:text}
+body.touch #pad,body.touch #msg:empty{display:none!important}
+body.touch #top{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:4px 6px calc(4px);gap:4px;scrollbar-width:none}
+body.touch #top>*{flex:0 0 auto}body.touch .who{margin:0 0 0 4px}body.touch .who>div{display:none}body.touch .who b{width:30px;height:30px;font-size:14px}
+body.touch .res{min-width:0;flex:1 0 auto;padding:0 7px}body.touch .res small{font-size:9px}body.touch .res strong{font-size:13px}
+body.touch #map{top:52px;left:8px;width:84px;height:84px}
+body.touch #msg{top:52px;margin:0;left:auto;right:6px;transform:none;max-width:calc(100% - 110px);font-size:11px;padding:2px 8px;background:#1d140dcc;border-radius:4px}
+body.touch #mnav{display:flex;position:absolute;z-index:4;left:0;right:0;bottom:0;gap:5px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));background:linear-gradient(#3b2a1c,#1d140d);border-top:3px double var(--brass)}
+body.touch #mnav button{flex:1;min-height:46px;font-size:11px;padding:2px;line-height:1.35}
+body.touch #mnav button b{display:block;font-size:17px}
+body.touch #panel{display:none;left:0;transform:none;width:100%;bottom:calc(62px + env(safe-area-inset-bottom,0px))!important;max-height:42%;z-index:3}
+body.touch.open-panel #panel{display:block}
+body.touch #tabs{justify-content:flex-start}body.touch #tabs button{min-width:62px;min-height:48px;font-size:11px}
+body.touch #acts button{min-height:46px}body.touch #acts button.card{min-width:104px;min-height:52px}
+body.touch #dock{display:none!important;top:auto!important;left:6px!important;right:6px!important;bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;grid-template-columns:repeat(3,1fr)!important;gap:5px;padding:8px;background:#1d140df5!important;border:2px solid var(--brass)!important;border-radius:8px;z-index:6;max-height:52%!important;overflow:auto}
+body.touch.open-dock #dock{display:grid!important}
+body.touch #dock>button{height:44px!important;font-size:12px!important;width:100%!important}
+body.touch #rside{display:none;top:142px;right:6px;width:210px;max-height:40%;font-size:11px;z-index:3}
+body.touch.open-quest #rside{display:flex}
+body.touch #dbar{bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;left:auto;right:6px;transform:none;flex-direction:column}
+body.touch #dbar button{min-height:40px;font-size:11px}
+body.touch #travel{bottom:calc(68px + env(safe-area-inset-bottom,0px))!important;left:6px}
+body.touch.open-panel #dbar,body.touch.open-panel #travel,body.touch.open-dock #dbar,body.touch.open-dock #travel{display:none}
+body.touch.battle #mnav,body.touch.battle #panel,body.touch.battle #dock,body.touch.battle #rside,body.touch.walking #dbar,body.touch.walking #travel{display:none!important}
+body.touch.overlay #mnav,body.touch.overlay #touch{display:none!important}
+
+/* أزرار اللعب باللمس */
+body.touch.walking #touch,body.touch.battle #touch{display:block}
+#touch{position:absolute;inset:0;pointer-events:none;z-index:2;direction:ltr}
+#stick{position:absolute;pointer-events:auto;touch-action:none;left:calc(18px + env(safe-area-inset-left,0px));bottom:84px;width:132px;height:132px;border-radius:50%;background:radial-gradient(#1d140d66,#1d140dbb);border:2px solid var(--brass);box-shadow:inset 0 0 0 6px #b8914a22}
+#stick i{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--brass2),#7a5b2a);border:2px solid #2c1d0e;box-shadow:0 4px 8px #0009;pointer-events:none}
+#tacts{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:84px;width:190px;height:190px}
+html body #touch button{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%!important;width:56px;height:56px;padding:0;font-size:10px;line-height:1.2;background:#2a1c11d9!important}
+html body #touch button b{display:block;font-size:19px}
+html body #touch button.down{filter:brightness(1.7);transform:scale(.93)}
+html body #touch button[hidden]{display:none}
+html body #touch #tatk{right:0;bottom:0;width:86px;height:86px;background:radial-gradient(#a8321f,#5c170e)!important;border:2px solid var(--brass2)!important}
+#tblk{right:100px;bottom:4px}#tbow{right:80px;bottom:74px}#tord{right:6px;bottom:100px}#thorse{right:134px;bottom:66px}
+#tskills{position:absolute;right:4px;bottom:170px;display:flex;gap:6px}
+html body #touch #tskills button{position:static;width:50px;height:50px;font-size:9px}
+body.battle.touch #stick,body.battle.touch #tacts{bottom:44px}
+body.touch:not(.battle) #tblk,body.touch:not(.battle) #tord,body.touch:not(.battle) #tbow,body.touch:not(.battle) #tatk,body.touch:not(.battle) #tskills{display:none}
+
+/* الهاتف بالعرض */
+@media (max-height:520px){
+body.touch #map{width:66px;height:66px;top:44px}body.touch #top{padding:2px 6px}body.touch .res strong{font-size:12px}
+body.touch #mnav{left:50%;right:auto;transform:translateX(-50%);width:min(460px,70%);border:2px solid var(--brass);border-bottom:0;border-radius:10px 10px 0 0;padding:3px 5px}
+body.touch #mnav button{min-height:36px}body.touch #mnav button b{display:inline;font-size:13px;margin-inline-end:4px}
+body.touch #panel{bottom:44px!important;max-height:58%}
+body.touch #dock{bottom:48px!important;grid-template-columns:repeat(5,1fr)!important;max-height:62%!important}
+body.touch #dbar,body.touch #travel{bottom:8px!important}
+body.touch #rside{top:44px;max-height:60%}
+#stick{bottom:18px;width:118px;height:118px}#stick i{left:32px;top:32px}
+#tacts,body.battle.touch #tacts{bottom:12px}body.battle.touch #stick{bottom:18px}
+body.touch.walking #mnav{width:300px}
+}
+html body.touch.battle #dbar{top:148px;bottom:auto!important;right:6px;left:auto}
+@media (max-height:520px){html body.touch.battle #dbar{top:44px}}
+#cinebtn::before{content:'🎬'}#cinebtn::after{content:'سينمائي'}
+html body.touch #dock>button::before,html body.touch #dock>button::after{display:none}
+@media (max-width:520px){html body.touch #top{gap:2px;padding:4px 3px}html body.touch .res{padding:0 2px}html body.touch .res strong{font-size:11.5px}html body.touch .res small{font-size:8.5px}html body.touch .who{margin:0}html body.touch .who b{width:26px;height:26px;font-size:12px}}
