@@ -1,0 +1,298 @@
+/* Knight of the Kingdom — original Manor Lords-inspired HUD skin.
+   UI-only layer: keeps existing game controls and handlers intact. */
+:root{
+  --ml-ink:#eee5cf;
+  --ml-muted:#bcb29b;
+  --ml-gold:#c4a66a;
+  --ml-gold-soft:#90784c;
+  --ml-wood:#29271f;
+  --ml-wood-deep:#181a16;
+  --ml-panel:rgba(30,32,26,.94);
+  --ml-panel-soft:rgba(40,42,34,.90);
+  --ml-line:rgba(196,166,106,.42);
+  --ml-parchment:#e5d7b8;
+  --ml-parchment-ink:#30291d;
+  --ml-green:#71805d;
+}
+
+/* Top resource rail */
+html body #top{
+  z-index:5!important;
+  min-height:66px;
+  display:flex!important;
+  align-items:center;
+  justify-content:space-between!important;
+  gap:12px;
+  padding:7px 14px!important;
+  direction:rtl;
+  color:var(--ml-ink);
+  background:linear-gradient(180deg,rgba(35,38,30,.97),rgba(21,23,19,.96))!important;
+  border:0!important;
+  border-bottom:1px solid var(--ml-line)!important;
+  box-shadow:0 5px 22px rgba(0,0,0,.36),inset 0 -1px rgba(255,255,255,.04);
+  backdrop-filter:blur(12px);
+  font-variant-numeric:tabular-nums;
+}
+.ml-brand{
+  display:flex;align-items:center;gap:10px;flex:0 0 auto;
+  padding-inline:4px 12px;min-width:150px;
+  border-inline-start:1px solid var(--ml-line);
+}
+.ml-crest{
+  width:38px;height:38px;display:grid;place-items:center;
+  border:1px solid var(--ml-gold);border-radius:50%;
+  color:#e3c98e;background:radial-gradient(circle at 35% 30%,#596047,#25291f 72%);
+  box-shadow:inset 0 0 0 3px rgba(0,0,0,.25),0 2px 8px #0008;
+  font:700 21px/1 Georgia,serif;
+}
+.ml-brand strong{display:block;color:#f1e6ce;font:700 15px/1.35 Kufi,Amiri,serif;white-space:nowrap}
+.ml-brand small{display:block;color:var(--ml-muted);font-size:10px;letter-spacing:.05em}
+.ml-resources{
+  flex:1 1 auto;display:flex;align-items:stretch;justify-content:center;
+  gap:5px;min-width:0;overflow:hidden;
+}
+.ml-resource{
+  min-width:68px;display:flex;align-items:center;gap:7px;
+  padding:5px 9px;border:1px solid rgba(196,166,106,.20);
+  border-radius:5px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(0,0,0,.12));
+  color:var(--ml-ink);white-space:nowrap;
+}
+.ml-resource .ml-symbol{
+  width:25px;height:25px;display:grid;place-items:center;flex:0 0 25px;
+  border:1px solid rgba(196,166,106,.38);border-radius:50%;
+  color:#dfc48a;background:rgba(0,0,0,.22);font:700 14px Georgia,serif;
+}
+.ml-resource small{display:block!important;color:var(--ml-muted)!important;font-size:9px!important;line-height:1.2;margin:0!important}
+.ml-resource strong{display:block;color:#f5ecd8;font-size:14px;line-height:1.3;font-weight:700}
+.ml-top-meta{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.ml-season{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  min-width:92px;padding:4px 9px;border-inline:1px solid var(--ml-line);
+  color:#e4d5b5;font-size:11px;line-height:1.5;
+}
+.ml-season strong{color:#f2e4c4;font-size:12px}
+.ml-season small{color:var(--ml-muted);font-size:9px}
+.ml-more{
+  display:grid;place-items:center;min-width:38px;height:38px;padding:0 9px;
+  border:1px solid var(--ml-line)!important;border-radius:5px!important;
+  background:linear-gradient(#4a493b,#282a22)!important;color:#f1dfb8!important;
+  font:700 12px Kufi,serif;cursor:pointer;
+}
+.ml-more:hover{filter:brightness(1.2)}
+#ml-storage{
+  position:fixed;z-index:8;top:76px;right:14px;width:min(440px,calc(100vw - 28px));
+  max-height:min(68vh,620px);overflow:auto;padding:14px;
+  direction:rtl;color:var(--ml-parchment-ink);
+  background:linear-gradient(145deg,#eee3c8,#d5c29b);
+  border:1px solid #8e7548;outline:4px solid rgba(0,0,0,.35);
+  box-shadow:0 16px 44px #000b;font-family:Kufi,Amiri,serif;
+}
+#ml-storage[hidden]{display:none}
+#ml-storage .ml-storage-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid #91784b}
+#ml-storage h3{margin:0;color:#42351f;font-size:16px}
+#ml-storage .ml-storage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#ml-storage .ml-storage-item{display:flex;justify-content:space-between;gap:5px;padding:6px 7px;border:1px solid rgba(91,72,42,.25);background:rgba(255,255,255,.3);font-size:11px}
+#ml-storage .ml-storage-item b{font-variant-numeric:tabular-nums}
+
+/* Existing message and minimap become restrained overlays */
+html body #msg{
+  z-index:3;top:82px!important;left:50%;max-width:min(680px,70vw);
+  padding:5px 18px!important;border:1px solid rgba(196,166,106,.36);
+  border-radius:4px;background:rgba(27,30,24,.84)!important;
+  color:#eee4cc;text-shadow:0 1px 3px #000;box-shadow:0 4px 12px #0004;
+  backdrop-filter:blur(8px);font-size:12px;
+}
+html body #map{
+  z-index:3;top:92px!important;left:14px!important;
+  width:148px!important;height:128px!important;
+  border:2px solid #b89b64!important;border-radius:5px!important;
+  outline:4px solid rgba(23,24,20,.74)!important;
+  box-shadow:0 8px 22px #0008!important;background:#20251d;
+}
+html body #quest,html body #guide{
+  z-index:3;top:92px!important;right:14px!important;left:auto!important;
+  width:232px!important;max-width:calc(100vw - 28px);
+  padding:10px 12px!important;
+  color:#302719!important;
+  background:linear-gradient(145deg,rgba(239,228,201,.97),rgba(211,194,155,.97))!important;
+  border:1px solid #a58a58!important;border-right:4px solid #806b43!important;
+  border-radius:3px!important;box-shadow:0 7px 20px #0007!important;
+  text-shadow:none!important;line-height:1.65;
+}
+html body #quest small,html body #quest em,html body #guide small,html body #guide em{color:#76603a!important}
+html body #vbtn,html body #wbtn,html body #mbtn{
+  z-index:3;left:14px!important;right:auto!important;width:148px!important;
+  height:32px;padding:3px 8px;font-size:11px;
+  background:linear-gradient(180deg,rgba(48,50,40,.96),rgba(24,26,21,.96))!important;
+  border:1px solid var(--ml-line)!important;border-radius:3px!important;
+  color:#e9ddc1!important;box-shadow:0 3px 10px #0006;
+}
+html body #vbtn{top:232px!important}
+html body #wbtn{top:270px!important}
+html body #mbtn{top:308px!important}
+html body #logbtn,html body #kbtn,html body #ubtn{
+  width:148px!important;min-height:32px;padding:3px 8px;
+  border:1px solid var(--ml-line)!important;border-radius:3px!important;
+  background:linear-gradient(180deg,rgba(48,50,40,.96),rgba(24,26,21,.96))!important;
+  color:#e9ddc1!important;box-shadow:0 3px 10px #0006;
+}
+
+/* Settlement command tray: reuses original tabs, buttons and callbacks */
+html body #panel{
+  z-index:4!important;left:50%!important;right:auto!important;
+  bottom:0!important;transform:translateX(-50%)!important;
+  width:min(1060px,calc(100vw - 330px))!important;
+  max-height:31vh!important;overflow:auto;
+  padding:8px 12px 10px!important;
+  display:flex;flex-direction:column;gap:4px;
+  color:var(--ml-ink);
+  background:linear-gradient(180deg,rgba(42,43,34,.96),rgba(22,24,20,.98))!important;
+  border:1px solid var(--ml-line)!important;border-bottom:0!important;
+  border-radius:7px 7px 0 0!important;
+  box-shadow:0 -8px 28px rgba(0,0,0,.43),inset 0 1px rgba(255,255,255,.05)!important;
+  backdrop-filter:blur(13px);
+}
+.ml-panel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:2px 4px 7px;border-bottom:1px solid rgba(196,166,106,.22);
+}
+.ml-panel-title{display:flex;align-items:baseline;gap:9px;min-width:0}
+.ml-panel-title strong{font:700 14px Kufi,Amiri,serif;color:#efdfbd;white-space:nowrap}
+.ml-panel-title small{color:#aaa18b;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-panel-head button{
+  min-width:70px;padding:2px 9px;font-size:10px;
+  border:1px solid var(--ml-line)!important;border-radius:3px!important;
+  background:rgba(0,0,0,.22)!important;color:#e4d3ad!important;
+}
+html body #tabs,html body #acts{
+  display:flex;flex-wrap:nowrap;justify-content:flex-start;align-items:stretch;
+  gap:6px;margin:0;padding:6px 2px 2px;
+  overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;
+  scrollbar-color:#9d8453 transparent;
+}
+html body #tabs button{
+  position:relative;display:flex;flex:0 0 auto;align-items:center;gap:7px;
+  min-width:94px;min-height:38px;padding:5px 12px!important;
+  border:1px solid rgba(196,166,106,.22)!important;border-radius:4px!important;
+  background:rgba(0,0,0,.19)!important;color:#ded2b9!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035)!important;
+  font-size:11px!important;font-weight:700;
+}
+html body #tabs button::before{
+  content:attr(data-ml-icon);display:grid;place-items:center;
+  width:23px;height:23px;flex:0 0 23px;border-radius:50%;
+  color:#dfc58f;background:rgba(196,166,106,.11);
+  border:1px solid rgba(196,166,106,.3);font:700 13px Georgia,serif;
+}
+html body #tabs button.on{
+  color:#352c1d!important;background:linear-gradient(#e6d7b5,#bda77a)!important;
+  border-color:#e0c68b!important;box-shadow:0 2px 9px #0005!important;
+}
+html body #tabs button.on::before{color:#40331d;border-color:#8e7547;background:rgba(255,255,255,.2)}
+html body #acts button{
+  display:flex;flex:0 0 auto;align-items:center;justify-content:center;
+  min-width:118px;min-height:42px;padding:6px 12px!important;
+  border:1px solid rgba(196,166,106,.27)!important;border-radius:4px!important;
+  background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(0,0,0,.18))!important;
+  color:#e8dcc2!important;font-size:11px!important;line-height:1.5;
+  box-shadow:inset 0 1px rgba(255,255,255,.04)!important;
+}
+html body #acts button:disabled{opacity:.4;filter:grayscale(.45)}
+html body #acts button.on{background:linear-gradient(#e6d7b5,#bda77a)!important;color:#352c1d!important;border-color:#e0c68b!important}
+#panel.ml-collapsed{max-height:90px!important}
+#panel.ml-collapsed #acts{display:none!important}
+#panel.ml-collapsed .ml-panel-head{border-bottom:0}
+
+/* Existing building and management windows get a parchment inspector treatment */
+html body #tw,html body #ew,html body #cw,html body #kw,html body #bw,html body #lw{
+  background:rgba(8,10,8,.76)!important;backdrop-filter:blur(5px);
+}
+html body #tw .sheet,html body #ew .sheet,html body #cw .sheet,html body #kw .sheet{
+  width:min(760px,94vw)!important;max-height:84vh!important;overflow:auto;
+  padding:18px!important;
+  color:#382e1f!important;
+  background:linear-gradient(145deg,#eee3c9,#d7c39a)!important;
+  border:1px solid #967a4c!important;border-radius:5px!important;
+  outline:5px solid rgba(0,0,0,.34)!important;
+  box-shadow:0 20px 60px #000b!important;
+}
+html body #tw .sheet h2,html body #tw .sheet h3,
+html body #ew .sheet h2,html body #ew .sheet h3,
+html body #cw .sheet h2,html body #cw .sheet h3{
+  color:#443720!important;border-bottom:1px solid #a58b59!important;
+}
+html body #tw .sheet .erow,html body #ew .sheet .erow,html body #cw .sheet .erow{
+  padding:7px;margin:5px 0;border:1px solid rgba(110,87,49,.24);
+  background:rgba(255,255,255,.23);border-radius:3px;
+}
+html body #tw .sheet button,html body #ew .sheet button,html body #cw .sheet button{
+  color:#eee2c6!important;background:linear-gradient(#544a36,#312b20)!important;
+  border:1px solid #8d7448!important;border-radius:3px!important;
+}
+html body #tw .sheet button:hover,html body #ew .sheet button:hover{filter:brightness(1.2)}
+html body #tw .sheet table,html body #ew .sheet table{color:#382e1f}
+html body #tw .sheet td,html body #ew .sheet td{border-color:#9c875e}
+
+/* Keep the pre-existing dock, overlays and mobile joystick; only restyle surfaces */
+html body #dock{
+  background:linear-gradient(180deg,rgba(42,43,34,.96),rgba(22,24,20,.98))!important;
+  border:1px solid var(--ml-line)!important;border-radius:5px;
+  box-shadow:0 5px 20px #0008;padding:7px;
+}
+html body #dock>button{
+  background:rgba(255,255,255,.045)!important;border-color:rgba(196,166,106,.25)!important;
+  color:#e5d9bf!important;border-radius:3px!important;
+}
+html body .sheet{
+  box-shadow:0 16px 44px #0009;
+}
+html body #ghostbar,html body #ttool,html body #ftool,html body #dis{
+  background:rgba(30,32,26,.97)!important;color:#eee2c6;border:1px solid var(--ml-line)!important;
+}
+
+/* Layout adaptation */
+@media(max-width:1100px){
+  .ml-brand{min-width:120px;padding-inline:2px 7px}
+  .ml-brand strong{font-size:12px}
+  .ml-brand small{display:none}
+  .ml-resource{min-width:56px;padding:4px 6px;gap:5px}
+  .ml-resource .ml-symbol{width:21px;height:21px;flex-basis:21px}
+  .ml-resource strong{font-size:12px}
+  .ml-resource small{font-size:8px!important}
+  html body #panel{width:min(850px,calc(100vw - 300px))!important}
+}
+@media(max-width:760px){
+  html body #top{min-height:54px;padding:4px 6px!important;gap:5px}
+  .ml-brand{min-width:auto;padding-inline:0 5px;gap:5px}
+  .ml-crest{width:29px;height:29px;font-size:16px}
+  .ml-brand strong{font-size:10px}
+  .ml-resources{justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  .ml-resource{min-width:53px;padding:3px 5px}
+  .ml-resource:nth-child(n+7){display:none}
+  .ml-season{min-width:65px;padding:2px 5px;font-size:9px}
+  .ml-season strong{font-size:10px}
+  .ml-more{min-width:31px;height:31px;padding:0 5px;font-size:10px}
+  #ml-storage{top:60px;right:6px;width:calc(100vw - 12px)}
+  html body #msg{top:61px!important;max-width:calc(100vw - 110px);font-size:10px}
+  html body #map{top:66px!important;left:7px!important;width:90px!important;height:84px!important}
+  html body #quest,html body #guide{display:none!important}
+  html body #vbtn,html body #wbtn,html body #mbtn{left:7px!important;width:90px!important;font-size:9px}
+  html body #vbtn{top:158px!important}
+  html body #wbtn{top:194px!important}
+  html body #mbtn{top:230px!important}
+  html body #panel{width:100%!important;max-height:38vh!important}
+  html body #tabs button{min-width:75px;min-height:35px;padding:3px 7px!important}
+  html body #acts button{min-width:100px;min-height:38px}
+  .ml-panel-title small{display:none}
+}
+@media(max-width:430px){
+  .ml-brand strong{display:none}
+  .ml-resource .ml-symbol{display:none}
+  .ml-resource{min-width:46px;padding:3px 5px}
+  .ml-resource strong{font-size:11px}
+  .ml-season{min-width:56px}
+  html body #panel{max-height:42vh!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body #tabs button,html body #acts button{transition:none!important}
+}
