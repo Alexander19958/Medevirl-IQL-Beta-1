@@ -22,7 +22,7 @@ const cv=document.createElement('canvas');cv.width=cv.height=1024;const c=cv.get
 for(let i=0;i<700;i++){const x=Math.random()*1024,y=Math.random()*1024,r=20+Math.random()*90,col=['255,255,225','170,190,150','215,190,140'][i%3];for(const dx of[-1024,0,1024])for(const dy of[-1024,0,1024]){const gr=c.createRadialGradient(x+dx,y+dy,0,x+dx,y+dy,r);gr.addColorStop(0,`rgba(${col},.35)`);gr.addColorStop(1,`rgba(${col},0)`);c.fillStyle=gr;c.fillRect(x+dx-r,y+dy-r,2*r,2*r)}}
 for(let i=0;i<30000;i++){c.fillStyle=Math.random()<.5?'rgba(60,80,30,.18)':'rgba(255,250,200,.22)';c.fillRect(Math.random()*1024,Math.random()*1024,2,3)}
 const gt=new T.CanvasTexture(cv);gt.wrapS=gt.wrapT=T.RepeatWrapping;gt.repeat.set(9,9);gt.anisotropy=8;
-setTimeout(()=>scene.traverse(o=>{if(o.isMesh&&o.geometry.parameters&&o.geometry.parameters.width===600){o.material.map=gt;o.material.normalMap=null;o.material.needsUpdate=true}}),2500);
+setTimeout(()=>scene.traverse(o=>{if(o.isMesh&&o.material.vertexColors&&(o.geometry.computeBoundingBox(),o.geometry.boundingBox.getSize(new T.Vector3()).x>200)){o.material.map=gt;o.material.normalMap=null;o.material.needsUpdate=true}}),2500);
 // مباني البلدة: أساس حجري، جدران بأخشاب ظاهرة، سقف جملوني، نوافذ مضيئة ومدخنة
 const roof=(w,d,ht,col,y,p)=>{const s=new T.Shape();s.moveTo(-w/2,0);s.lineTo(0,ht);s.lineTo(w/2,0);const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:false});g.translate(0,0,-d/2);return add(g,col,0,y,0,p)};
 window.house=(g,col,type)=>{const church=type==='church',W=church?1.7:2.1,D=church?2.3:1.6,beam=0x3f2a1a;

@@ -20,3 +20,4 @@ button.sel,button.on,#dockbtn,.confirm{background:linear-gradient(var(--red),var
 #dockbtn{z-index:3}#dock{max-height:calc(100vh - 260px);overflow-y:auto}
 #menu img{max-width:100%}#menu img[src*='icon.png']{width:auto!important;height:auto!important;max-height:26vh;flex-shrink:0}
 #vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,#0a0604a0 100%)}
+.dmg{position:absolute;transform:translate(-50%,-50%);color:#fff;font:900 20px "Noto Kufi Arabic",sans-serif;text-shadow:0 2px 4px #000,0 0 3px #000;pointer-events:none;animation:dmg .7s ease-out forwards;z-index:4}.dmg.own{color:#ff5a5a}@keyframes dmg{to{margin-top:-46px;opacity:0}}

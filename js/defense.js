@@ -20,7 +20,7 @@ const SPEC={wall:[10,20,300,10],pal:[20,0,150,6],gate:[20,20,250,14],tower:[30,4
 for(const f of S.forts){const p=SPEC[f.t];f.max??=p[2];f.hp??=p[2];f.need??=p[3];f.prog??=p[3];f.done??=true}
 const G=new THREE.Group(),draw=()=>{G.clear();for(const f of S.forts){const g=new THREE.Group();g.position.set(f.x,0,f.z);g.rotation.y=f.r;G.add(g);
 if(f.t==='road'){box(3,.08,1.4,0xd9c08a,0,.06,0,g);continue}if(f.done&&f.hp<=0){for(const x of[-.9,0,.8])box(.6,.3,.6,0x8a867c,x,.15,0,g);continue}
-if(!f.done)g.scale.y=.2+.8*f.prog/f.need;const c=f.hp<f.max*.5&&f.done?0x8a7a6a:0xc9c5ba;
+if(!f.done)g.scale.y=.2+.8*f.prog/f.need;if(window.pack&&pack.lib.wall){if(f.t==='tower'){let y=0;for(const k of['tbase','tmid','troof']){const m=pack.model(k,1.7,g);m.position.y+=y;y+=new THREE.Box3().setFromObject(pack.lib[k].scene).getSize(new THREE.Vector3()).y*m.scale.y}continue}if(f.t==='wall'){for(const x of[-.75,.75]){const m=pack.model('wall',1.5,g);m.position.x=x}continue}if(f.t==='pal'){pack.model('fence',3,g);continue}if(f.t==='gate'&&!S.gateOpen){pack.model('gate',3,g).rotation.y=Math.PI/2;continue}}const c=f.hp<f.max*.5&&f.done?0x8a7a6a:0xc9c5ba;
 if(f.t==='wall'){box(3,1.5,.6,c,0,.75,0,g);for(const x of[-1.1,0,1.1])box(.5,.4,.6,c,x,1.7,0,g)}else if(f.t==='pal'){for(let x=-1.3;x<=1.3;x+=.43)box(.32,1.4,.32,0x7a5230,x,.7,0,g)}else if(f.t==='gate'){for(const x of[-1.4,1.4])box(.6,2.4,.8,c,x,1.2,0,g);box(3.4,.4,.8,c,0,2.6,0,g);if(!S.gateOpen)box(2.2,2,.25,0x5a3a22,0,1,0,g)}else{cyl(.8,.9,3,c,0,1.5,0,g);cyl(0,1.1,1,0xc8313c,0,4,0,g)}}};
 window.drawForts=draw;
 const dw=drawWalls;drawWalls=()=>{dw();walls.add(G)};draw();walls.add(G);
@@ -67,7 +67,7 @@ marks.forEach((d,i)=>{const s=S.plan.s[i];d.hidden=!!battle||!world.hidden||s===
 const dock=el2('div',view);dock.id='dock';for(const id of['vbtn','wbtn','mbtn','fbtn','ubtn','sbtn','logbtn','kbtn','nbtn']){const x=$(id);if(x)dock.appendChild(x)}
 const side=el2('div',view);side.id='rside';for(const x of[$('quest'),$('guide')])if(x)side.appendChild(x);
 const folkShow=()=>folk.forEach((g,i)=>g.visible=i<pop());folkShow();setInterval(folkShow,1000);
-menu.appendChild(el2('p',menu,'','الإصدار 4.5.0'))}
+menu.appendChild(el2('p',menu,'','الإصدار 5.0.0'))}
 // القوائم تبقى فوق اللوحة السفلية مهما كان ارتفاعها
 setInterval(()=>{const d=$('dock'),p=$('panel');if(!d||!p)return;const h=p.offsetHeight?innerHeight-p.getBoundingClientRect().top:0;$('dbar').style.bottom=h+8+'px';d.style.bottom=h+58+'px';const free=innerHeight-h-270,n=d.querySelectorAll('button:not([hidden])').length,c=Math.min(5,Math.max(2,Math.ceil(n/Math.max(1,Math.floor(free/40)))));d.style.gridTemplateColumns=`repeat(${c},${c>3?100:126}px)`},250);
 setInterval(()=>{if(!battle)return;const t=$('ftool');if(t)t.hidden=true;$('dbar').style.bottom='72px'},100);
